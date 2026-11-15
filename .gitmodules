@@ -1,0 +1,3 @@
+[submodule "atlas-app"]
+	path = atlas-app
+	url = https://github.com/diamondmat20-hue/screen-snapshot-magic-816.git

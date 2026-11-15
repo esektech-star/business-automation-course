@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexo: מערכת AI ואוטומציה שנבנתה עבור אטלאס</title>
+  <meta name="description" content="Nexo, מערכת התפעול של אטלאס, יצרנית קואלה: הזמנות מWhatsApp שהAI קורא, תמחור ובדיקת מלאי ואשראי אוטומטיים, אישור מנהל, ליקוט, גבייה ותחזית ייצור.">
+  <link rel="icon" href="img/nexo-logo.svg">
+  <!-- תצוגה מקדימה בשיתוף (WhatsApp, פייסבוק, לינקדאין) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="Nexo">
+  <meta property="og:url" content="https://flow-nexo.vercel.app/">
+  <meta property="og:title" content="Nexo: מערכת AI ואוטומציה שנבנתה עבור אטלאס">
+  <meta property="og:description" content="הזמנות מWhatsApp שהAI קורא, בדיקת מלאי ואשראי, אישור מנהל, גבייה ותחזית ייצור.">
+  <meta property="og:image" content="https://flow-nexo.vercel.app/img/og-image.png?v=4">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nexo: ״אחי, תביא 40 פרש, 24 ספא״ זו הזמנה.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Karantina:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="koala.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="a11y.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Nexo, לראש הדף">
+        <img src="img/nexo-logo.svg" alt="" width="42" height="42">
+        <span><span class="brand-name">Nexo</span><span class="brand-sub">נבנתה עבור אטלאס</span></span>
+      </a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="#client">על אטלאס</a></li>
+          <li><a href="#products">המוצרים</a></li>
+          <li><a href="#flow">ההדגמה</a></li>
+          <li><a href="#team">הצוות</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-teal btn-sm" href="#demo">דברו איתנו</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- פתיח: ההזמנה כמו שהיא מגיעה באמת -->
+    <section class="k-hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div>
+          <span class="k-eyebrow">פרויקט AI ואוטומציה · מותג קואלה</span>
+          <h1 class="k-display" id="hero-title"><span class="q">״אחי, תביא<br>40 פרש, 24 ספא״</span><br>זו הזמנה.</h1>
+          <p class="k-lead">ככה מזמינות החנויות שמוכרות את קואלה. <strong>Nexo</strong> קוראת את ההודעה, מתמחרת, בודקת מלאי ואשראי ומעבירה למנהל לאישור, בלי שאף אחד יקליד אותה מחדש.</p>
+          <div class="k-hero-actions">
+            <a class="btn btn-teal" href="#flow">
+              עקבו אחרי ההזמנה
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            </a>
+            <a class="btn btn-line" href="#demo">רוצים מערכת כזו?</a>
+          </div>
+          <p class="k-built">
+            <img src="img/atlas-logo.png" alt="" width="46" height="46">
+            <span>נבנתה עבור <b>א.א.מ אטלאס תעשייה ומסחר</b>, יצרנית קואלה מכרמיאל</span>
+          </p>
+        </div>
+
+        <figure class="k-phone-wrap" aria-label="המחשה: הודעת WhatsApp מחנות הופכת לטיוטת הזמנה מסודרת">
+          <div class="k-phone" aria-hidden="true">
+            <div class="k-chat-top"><span class="av">ח</span><span>חנות ניקיון · נתניה<small>מקליד/ה…</small></span></div>
+            <div class="k-chat">
+              <p class="k-msg">בוקר טוב, מה המצב?<time>08:51</time></p>
+              <p class="k-msg big">אחי תביא 40 פרש ו24 מבשם רצפות ספא<time>08:52</time></p>
+              <p class="k-msg">אם אפשר עד חמישי 🙏<time>08:52</time></p>
+            </div>
+          </div>
+          <div class="k-ai">
+            <div class="k-ai-head">
+              <span class="k-ai-tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>Nexo · טיוטת הזמנה</span>
+              <span class="k-pill">ממתין לאישור איש המכירות</span>
+            </div>
+            <ul class="k-lines">
+              <li><span>לקוח</span><b>חנות ניקיון · נתניה</b></li>
+              <li><span>KOALA FRESH נוזל כביסה</span><b class="k-qty">× 40</b></li>
+              <li><span>מבשם רצפות SPA</span><b class="k-qty">× 24</b></li>
+              <li><span>מועד מבוקש</span><b>יום חמישי</b></li>
+            </ul>
+          </div>
+          <figcaption class="k-note">המחשה. שם החנות והשיחה לדוגמה.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- סרטון -->
+    <section class="k-video" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <div class="k-head">
+          <span class="k-eyebrow">הסרטון</span>
+          <h2 class="k-display" id="video-title">Nexo בחצי דקה</h2>
+          <p>מההודעה בוואטסאפ ועד שהכסף נכנס. הסרטון כולל קריינות וכתוביות בעברית.</p>
+        </div>
+        <figure class="k-video-frame">
+          <video id="promo-video" controls preload="metadata" playsinline width="1920" height="1080" poster="media/nexo-promo-poster.jpg" aria-label="סרטון: Nexo בחצי דקה">
+            <source src="media/nexo-promo.mp4" type="video/mp4">
+            <track kind="captions" src="media/nexo-promo.he.vtt" srclang="he" label="עברית" default>
+            הדפדפן לא מציג וידאו. <a href="media/nexo-promo.mp4">לצפייה בסרטון</a>
+          </video>
+        </figure>
+        <details class="k-transcript">
+          <summary>תמליל הסרטון</summary>
+          <p>עוד הודעה בוואטסאפ, עוד הזמנה שמישהו צריך להקליד מחדש. בודקים מחיר ביד, מתקשרים למחסן לבדוק מלאי, והאישור בעל פה. ובסוף קשה לדעת מי שילם ומה באמת יצא.</p>
+          <p>בשביל זה נבנתה Nexo. Nexo קוראת את ההודעה ומכינה טיוטת הזמנה, גם כשכתוב ״פרש״ ו״ספא״. מחיר, מלאי ואשראי נבדקים לבד. המנהל מאשר בלחיצה, והמערכת זוכרת כל שלב, מההודעה ועד שהכסף נכנס.</p>
+          <p>Nexo. דברו איתנו.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- הלקוח -->
+    <section class="k-client" id="client" aria-labelledby="client-title">
+      <div class="container">
+        <div class="k-reveal">
+          <span class="k-eyebrow">הלקוח</span>
+          <h2 class="k-display" id="client-title">35 נקודות מכירה.<br><span class="soft">איש מכירות אחד.</span><br>הכול בWhatsApp.</h2>
+          <p>אטלאס היא חברה צעירה מכרמיאל שבגליל. היא התחילה מנוזלי כביסה ובנתה את קואלה: קו מוצרי ניקיון לבית, למוסדות ולעסקים, שנמכר בחנויות ניקיון, מרקטים וסיטונאים מהגליל ועד דימונה.</p>
+          <p>כל ההזמנות האלה הגיעו בWhatsApp ובטלפון. המחיר נבדק ידנית, האישור ניתן בעל פה, והמלאי לא נוהל במערכת. בשביל זה נבנתה Nexo.</p>
+          <ul class="k-stats">
+            <li><b>35</b><span>נקודות מכירה</span></li>
+            <li><b>28</b><span>ערים</span></li>
+            <li><b>4</b><span>ניחוחות כביסה</span></li>
+            <li><b>6 ב1</b><span>בכל בקבוק</span></li>
+          </ul>
+          <p class="k-links"><a href="https://attlas.co.il/" target="_blank" rel="noopener">לאתר של אטלאס</a><a href="https://www.instagram.com/attlas.industry/" target="_blank" rel="noopener">אטלאס באינסטגרם</a></p>
+        </div>
+
+        <div class="k-map k-reveal" role="group" aria-label="נקודות המכירה לפי אזור">
+          <div class="k-region">
+            <div class="k-region-head"><h3>צפון והגליל</h3><b>19 <small>חנויות</small></b></div>
+            <div class="k-bar" aria-hidden="true"><i style="width:54%"></i></div>
+            <ul class="k-cities">
+              <li class="hq">כרמיאל · הבית</li><li>נצרת</li><li>נוף הגליל</li><li>טבריה</li><li>כפר כנא</li><li>דבוריה</li><li>בסמת טבעון</li><li>קרית מוצקין</li><li>מגדל כרום</li><li>כסרא סמיע</li><li>ירכא</li><li>ג׳דיידה מכר</li><li>ביר אל מכסור</li><li>עוספיא</li><li>בית ג׳ן</li><li>בוקעאתא</li>
+            </ul>
+          </div>
+          <div class="k-region">
+            <div class="k-region-head"><h3>מרכז, שרון וירושלים</h3><b>10 <small>חנויות</small></b></div>
+            <div class="k-bar" aria-hidden="true"><i style="width:29%"></i></div>
+            <ul class="k-cities">
+              <li>נתניה</li><li>טירה</li><li>כפר קרע</li><li>באקה אל גרביה</li><li>חריש</li><li>נס ציונה</li><li>רמלה</li><li>מודיעין</li><li>ירושלים</li>
+            </ul>
+          </div>
+          <div class="k-region">
+            <div class="k-region-head"><h3>דרום</h3><b>6 <small>חנויות</small></b></div>
+            <div class="k-bar" aria-hidden="true"><i style="width:17%"></i></div>
+            <ul class="k-cities">
+              <li>אשקלון</li><li>נתיבות</li><li>באר שבע</li><li>דימונה</li>
+            </ul>
+          </div>
+          <p class="k-source">לפי רשימת נקודות המכירה באתר אטלאס.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- המוצרים -->
+    <section class="k-products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="k-head k-reveal">
+          <span class="k-eyebrow">מה יש במלאי</span>
+          <h2 class="k-display" id="products-title">ארבעה ריחות. מלאי אחד שצריך לדעת עליו הכול.</h2>
+          <p>נוזל הכביסה של קואלה מנקה, מרכך, מקל על הגיהוץ ושומר על הבד ועל הצבע, ומגיע בארבעה ניחוחות. כל ניחוח הוא פריט נפרד במלאי, בהזמנות ובתחזית הייצור.</p>
+        </div>
+        <ul class="k-scents">
+          <li class="k-scent k-reveal"><div class="k-bottle" style="--c:var(--spring)" aria-hidden="true"></div><h3>Spring</h3><p>נוזל חלבי עם ניחוח של פריחה אביבית.</p></li>
+          <li class="k-scent k-reveal"><div class="k-bottle" style="--c:var(--fresh)" aria-hidden="true"></div><h3>Fresh</h3><p>נוזל לבן עם ריח רענן ונקי שנשאר ימים.</p></li>
+          <li class="k-scent k-reveal"><div class="k-bottle" style="--c:var(--baby)" aria-hidden="true"></div><h3>Baby</h3><p>ורוד ועדין, לבגדי תינוקות, מגבות ומצעים.</p></li>
+          <li class="k-scent k-reveal"><div class="k-bottle" style="--c:var(--spa)" aria-hidden="true"></div><h3>SPA</h3><p>ורדרד, עם ריח של מלון יוקרה על הבגדים.</p></li>
+        </ul>
+        <p class="k-also k-reveal">
+          <b>ולצידם:</b>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>מבשמי בד: <bdi>FRESH, SPRING</bdi></span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>מבשמי רצפות: <bdi>SPA, SPRING</bdi></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- הדגמה: הזמנה אחת מקצה לקצה -->
+    <section class="k-demo" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="k-head k-reveal">
+          <span class="k-eyebrow">ההדגמה</span>
+          <h2 class="k-display" id="flow-title">עקבו אחרי הזמנה #10482</h2>
+          <p>מאותה הודעת WhatsApp ועד שהכסף נכנס. כל שלב נרשם עם סטטוס, משתמש ושעה. לחצו על שלב כדי לראות מה קורה בו.</p>
+        </div>
+
+        <div class="k-demo-grid">
+          <div class="k-tabs" role="tablist" aria-label="שלבי ההזמנה">
+            <button class="k-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><b>קליטה</b><small>הAI קורא את ההודעה</small></button>
+            <button class="k-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><b>בדיקות</b><small>מחיר, מלאי ואשראי</small></button>
+            <button class="k-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><b>אישור מנהל</b><small>החלטה עם סיבה ושעה</small></button>
+            <button class="k-tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><b>ליקוט ומלאי</b><small>מה נאסף באמת</small></button>
+            <button class="k-tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1"><b>מסירה וגבייה</b><small>חשבונית, שוטף 60, ייצור</small></button>
+          </div>
+
+          <div class="k-screen">
+            <div class="k-screen-bar" aria-hidden="true"><span class="k-dots"><i></i><i></i><i></i></span><span>Nexo · הזמנה <b class="mono">#10482</b></span></div>
+
+            <div class="k-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+              <span class="k-who ai">AI</span>
+              <h3>ההודעה הופכת לטיוטה</h3>
+              <p>הAI מזהה את החנות, את המוצרים, את הכמויות ואת המועד, גם כשכתוב "פרש" ו"ספא". איש המכירות רק מאשר.</p>
+              <div class="k-card">
+                <div class="k-row"><span>הודעה מקורית</span><b>״אחי תביא 40 פרש ו24 מבשם רצפות ספא״</b></div>
+                <div class="k-row"><span>זוהה: KOALA FRESH נוזל כביסה</span><b class="k-qty">× 40</b></div>
+                <div class="k-row"><span>זוהה: מבשם רצפות SPA</span><b class="k-qty">× 24</b></div>
+                <div class="k-row"><span>מועד מבוקש</span><b>יום חמישי</b></div>
+              </div>
+              <p class="k-log">לא הגיע בWhatsApp? אותה טיוטה נפתחת מטופס ידני.</p>
+            </div>
+
+            <div class="k-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
+              <span class="k-who auto">אוטומציה</span>
+              <h3>הבדיקות קורות לבד</h3>
+              <p>מה שהמנהל היה בודק בטלפון ובשלוש מערכות, מוכן לפני שהוא פותח את ההזמנה.</p>
+              <div class="k-card">
+                <div class="k-row"><span>מדרגת מחיר</span><b>נקבעה לפי סכום ההזמנה</b></div>
+                <div class="k-row"><span>מלאי FRESH</span><b class="k-ok">זמין</b></div>
+                <div class="k-row"><span>מלאי מבשם רצפות SPA</span><b class="k-ok">זמין</b></div>
+                <div class="k-row"><span>מסגרת אשראי</span><b class="k-ok">בתוך המסגרת</b></div>
+                <div class="k-row"><span>חוב פתוח בSUMIT</span><b class="k-ok">אין חשבוניות באיחור</b></div>
+                <div class="k-row"><span>תנאי תשלום</span><b>שוטף 60</b></div>
+              </div>
+            </div>
+
+            <div class="k-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
+              <span class="k-who human">החלטה של אדם</span>
+              <h3>המנהל מחליט. המערכת זוכרת.</h3>
+              <p>אישור, אישור חלקי או דחייה, עם סיבה. איש המכירות מקבל התראה מיד, ואף אחד לא צריך לזכור מה נאמר בטלפון.</p>
+              <div class="k-card">
+                <div class="k-decide" aria-label="אפשרויות ההחלטה"><span class="on">אישור</span><span>אישור חלקי</span><span>דחייה</span></div>
+                <p class="k-log">אושר · המנהל · 09:42 · התראה נשלחה לאיש המכירות</p>
+              </div>
+            </div>
+
+            <div class="k-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0">
+              <span class="k-who human">המחסן</span>
+              <h3>מלקטים, ורק אז המלאי זז</h3>
+              <p>הזמנה מאושרת עדיין לא מורידה מלאי. התנועה נרשמת רק כשהמחסן מאשר מה נאסף בפועל.</p>
+              <div class="k-card">
+                <div class="k-row"><span>KOALA FRESH נוזל כביסה</span><b class="k-ok">נאסף 40 / 40</b></div>
+                <div class="k-row"><span>מבשם רצפות SPA</span><b class="k-ok">נאסף 24 / 24</b></div>
+                <div class="k-row"><span>תנועת מלאי</span><b>יציאה נרשמה · מלאי שמור שוחרר</b></div>
+              </div>
+            </div>
+
+            <div class="k-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0">
+              <span class="k-who auto">אוטומציה + AI</span>
+              <h3>נמסר. עכשיו עוקבים אחרי הכסף.</h3>
+              <p>החשבונית נפתחת בSUMIT, מועד התשלום מחושב לבד, וההזמנה נכנסת לנתונים שמהם הAI מציע כמה לייצר.</p>
+              <div class="k-card">
+                <div class="k-row"><span>מסירה</span><b class="k-ok">נמסר ללקוח</b></div>
+                <div class="k-row"><span>חשבונית</span><b>סונכרנה מSUMIT</b></div>
+                <div class="k-row"><span>מועד תשלום צפוי</span><b>שוטף 60 מתאריך החשבונית</b></div>
+                <div class="k-row"><span>תזכורת</span><b>לאיש המכירות, לפני המועד</b></div>
+                <div class="k-row"><span>תחזית ייצור</span><b>FRESH וSPA עודכנו</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="k-demo-note">המחשה עם נתוני דוגמה. החלטות אשראי, אישור הזמנה ואישור ייצור נשארות תמיד בידי אדם.</p>
+      </div>
+    </section>
+
+    <!-- הצוות -->
+    <section class="k-team" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="k-head k-reveal">
+          <span class="k-eyebrow">הצוות</span>
+          <h2 class="k-display" id="team-title">מה משתנה לכל אחד באטלאס</h2>
+          <p>אותם אנשים, אותם לקוחות. פחות העתקות, פחות טלפונים, ויותר מה שכל אחד באמת צריך לעשות.</p>
+        </div>
+        <ul class="k-roles" tabindex="0" aria-label="תפקידים בצוות אטלאס">
+          <li class="k-role k-reveal">
+            <h3>איש המכירות</h3>
+            <p class="k-was">מעתיק הזמנות מWhatsApp, בודק מחיר ומלאי מול המחסן, ועוקב לבד אחרי תשלומים.</p>
+            <p class="k-now">מאשר טיוטה שהAI כבר מילא, רואה מחיר ומלאי מיד, ומקבל תזכורת לפני מועד תשלום.</p>
+          </li>
+          <li class="k-role k-reveal">
+            <h3>המנהל</h3>
+            <p class="k-was">בודק חוב בSUMIT, שואל על מלאי ומאשר בעל פה.</p>
+            <p class="k-now">מסך אחד עם סכום, מלאי, מסגרת וחוב. כל החלטה נשמרת עם סיבה ושעה.</p>
+          </li>
+          <li class="k-role k-reveal">
+            <h3>המחסן</h3>
+            <p class="k-was">מקבל הזמנות בפורמטים שונים, בלי תיעוד של ליקוט או יציאה.</p>
+            <p class="k-now">משימת ליקוט מסודרת, ואישור כמויות בפועל שמעדכן את המלאי.</p>
+          </li>
+          <li class="k-role k-reveal">
+            <h3>הייצור</h3>
+            <p class="k-was">מחליטים כמה לייצר לפי תחושה והיסטוריה בExcel.</p>
+            <p class="k-now">הצעת כמות לפי קצב ההזמנות והמלאי, אישור מנהל, והוראת ייצור במערכת.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- העיקרון -->
+    <section class="k-rule" id="rule" aria-labelledby="rule-title">
+      <div class="container">
+        <span class="k-eyebrow">העיקרון</span>
+        <h2 class="k-display" id="rule-title">האוטומציה מחשבת. הAI מבין. <em>האדם מחליט.</em></h2>
+        <div class="k-cols">
+          <div class="k-col k-reveal" style="--c:var(--cyan)">
+            <h3>אוטומציה</h3>
+            <p>כללים ברורים שלא צריך לחשוב עליהם פעמיים.</p>
+            <ul><li>מדרגת מחיר לפי סכום ההזמנה</li><li>מלאי זמין מול מלאי שמור</li><li>מועד תשלום לפי שוטף 60</li><li>התראות ותזכורות</li></ul>
+          </div>
+          <div class="k-col k-reveal" style="--c:var(--mint)">
+            <h3>AI</h3>
+            <p>איפה שיש טקסט חופשי ודפוסים.</p>
+            <ul><li>חילוץ הזמנה מהודעה</li><li>תקציר למנהל</li><li>ניתוח קצב הזמנות לתחזית ייצור</li></ul>
+          </div>
+          <div class="k-col k-reveal" style="--c:#f2b8d6">
+            <h3>אדם</h3>
+            <p>החלטות שיש בהן אחריות.</p>
+            <ul><li>תנאי אשראי ללקוח</li><li>אישור הזמנה, גם חלקי</li><li>אישור כמות לייצור</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- מה מחובר למה -->
+    <section class="k-stack" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="k-head k-reveal">
+          <span class="k-eyebrow">מאחורי הקלעים</span>
+          <h2 class="k-display" id="stack-title">מה מחובר למה</h2>
+          <p>Nexo לא מחליפה את מה שאטלאס כבר עובדת איתו. היא מחברת ביניהם, כך שכל נתון נכנס פעם אחת.</p>
+        </div>
+        <ol class="k-flowline">
+          <li class="k-node k-reveal"><b>WhatsApp Business</b><span>ההודעות של החנויות נכנסות ישירות.</span></li>
+          <li class="k-node k-reveal"><b>Make</b><span>מנתב, מתזמן ומסנכרן בין המערכות.</span></li>
+          <li class="k-node k-reveal"><b>AI</b><span>מחלץ הזמנה מטקסט חופשי ומנתח מגמות.</span></li>
+          <li class="k-node core k-reveal"><b>Nexo</b><span>מסכי מכירות, מנהל, מחסן וייצור. נבנתה בLovable.</span></li>
+          <li class="k-node k-reveal"><b>SUMIT</b><span>לקוחות, חשבוניות וחובות: מקור האמת לכסף.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- יצירת קשר -->
+    <section class="cta" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div>
+          <span class="k-eyebrow">יצירת קשר</span>
+          <h2 class="k-display" id="demo-title">גם אצלכם ההזמנות מגיעות בWhatsApp?</h2>
+          <p>Nexo נבנתה עבור אטלאס, אבל הבעיה מוכרת לכל יצרן ומפיץ שעובד מול חנויות. השאירו פרטים ונראה איך זה יכול לעבוד אצלכם.</p>
+          <ul class="cta-points">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>מיפוי של תהליך ההזמנה אצלכם</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>הדגמה של Nexo על הזמנה אמיתית</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>ללא התחייבות</li>
+          </ul>
+          <p>מעדיפים לדבר? <a href="tel:+972528229724">התקשרו: 052 822 9724</a></p>
+        </div>
+        <div class="form-card">
+          <h3 class="form-title">השאירו פרטים</h3>
+          <p class="form-note">שדות המסומנים בכוכבית (<span aria-hidden="true">*</span>) הם שדות חובה.</p>
+          <form id="lead-form" novalidate>
+            <div class="field">
+              <label for="fullName">שם מלא <span class="req" aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" required aria-describedby="fullName-error">
+              <p class="error" id="fullName-error"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="phone">טלפון <span class="req" aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="phone-hint phone-error">
+                <p class="hint" id="phone-hint">לדוגמה: 050 1234567</p>
+                <p class="error" id="phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="email">אימייל <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" dir="ltr" required aria-describedby="email-error">
+                <p class="error" id="email-error"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="company">שם החברה <span class="req" aria-hidden="true">*</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error">
+                <p class="error" id="company-error"></p>
+              </div>
+              <div class="field">
+                <label for="size">מספר עובדים</label>
+                <select id="size" name="size">
+                  <option value="">בחרו (לא חובה)</option>
+                  <option value="1–5">1 עד 5</option>
+                  <option value="6–20">6 עד 20</option>
+                  <option value="21–50">21 עד 50</option>
+                  <option value="51+">51+</option>
+                </select>
+              </div>
+            </div>
+            <!-- שדה מלכודת לבוטים – מוסתר מגולשים ומקוראי מסך -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">אתר</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn-amber btn-block" type="submit" id="submit-btn">שליחה: חזרו אליי</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div class="f-brand">
+          <p class="f-logo k-display">Nexo</p>
+          <p>מערכת AI ואוטומציה לניהול הזמנות, מלאי, גבייה ותחזית ייצור.</p>
+        </div>
+
+        <nav class="f-col" aria-labelledby="f-nav">
+          <h2 id="f-nav">באתר</h2>
+          <ul>
+            <li><a href="#client">על אטלאס</a></li>
+            <li><a href="#products">המוצרים</a></li>
+            <li><a href="#flow">ההדגמה</a></li>
+            <li><a href="#team">הצוות</a></li>
+          </ul>
+        </nav>
+
+        <div class="f-col">
+          <h2>יצירת קשר</h2>
+          <ul class="f-contact">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>מחמוד היבי</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+              <a href="tel:+972528229724" dir="ltr">052 822 9724</a>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <a href="mailto:mhmod.hebe@icloud.com" dir="ltr">mhmod.hebe@icloud.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h2>נבנה עבור</h2>
+          <div class="f-client">
+            <img src="img/atlas-logo.png" alt="" width="48" height="48">
+            <p><b>אטלאס</b><span>א.א.מ אטלאס תעשייה ומסחר בע״מ</span></p>
+          </div>
+          <ul class="f-inline">
+            <li><a href="https://attlas.co.il/" target="_blank" rel="noopener">attlas.co.il</a></li>
+            <li><a href="https://www.instagram.com/attlas.industry/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom f-bottom">
+        <p>© <span id="year">2026</span> Nexo · אטלאס. כל הזכויות שמורות.</p>
+        <ul class="f-inline">
+          <li><a href="accessibility.html">הצהרת נגישות</a></li>
+          <li><a href="#top">חזרה למעלה ↑</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // הדגמה: טאבים נגישים (חצים, Home/End). בלי JS כל השלבים מוצגים זה מתחת לזה.
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('.k-tab'));
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i, false); });
+        t.addEventListener('keydown', function (e) {
+          var n = tabs.length, k = e.key, to = null;
+          // בעברית החץ השמאלי מתקדם לשלב הבא
+          if (k === 'ArrowLeft' || k === 'ArrowDown') to = (i + 1) % n;
+          if (k === 'ArrowRight' || k === 'ArrowUp') to = (i - 1 + n) % n;
+          if (k === 'Home') to = 0;
+          if (k === 'End') to = n - 1;
+          if (to !== null) { e.preventDefault(); select(to, true); }
+        });
+      });
+      panels.forEach(function (p, j) { p.hidden = j !== 0; });
+    })();
+
+    // חשיפה בגלילה
+    (function () {
+      var items = document.querySelectorAll('.k-reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+
+    // טופס לידים: נשלח ל-Webhook ב-Make שרושם את הליד בטבלת Airtable
+    (function () {
+      var WEBHOOK_URL = 'https://hook.eu2.make.com/wmleiajcdh8a5zel120mqgjpkku4zvw7';
+      var form = document.getElementById('lead-form');
+      var status = document.getElementById('form-status');
+      var btn = document.getElementById('submit-btn');
+
+      var rules = {
+        fullName: function (v) { return v.length >= 2 ? '' : 'נא למלא שם מלא.'; },
+        phone: function (v) {
+          var digits = v.replace(/\D/g, '');
+          if (!digits) return 'נא למלא מספר טלפון.';
+          return /^(0\d{8,9}|972\d{8,9})$/.test(digits) ? '' : 'מספר הטלפון לא תקין. לדוגמה: 050 1234567';
+        },
+        email: function (v) {
+          if (!v) return 'נא למלא כתובת אימייל.';
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'כתובת האימייל לא תקינה. לדוגמה: name@company.co.il';
+        },
+        company: function (v) { return v.length >= 2 ? '' : 'נא למלא את שם החברה.'; }
+      };
+
+      function validateField(name) {
+        var input = form.elements[name];
+        var msg = rules[name](input.value.trim());
+        var err = document.getElementById(name + '-error');
+        err.textContent = msg;
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        return !msg;
+      }
+
+      Object.keys(rules).forEach(function (name) {
+        form.elements[name].addEventListener('blur', function () {
+          if (this.value.trim()) validateField(name);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = '';
+        status.className = 'form-status';
+
+        var firstInvalid = null;
+        Object.keys(rules).forEach(function (name) {
+          if (!validateField(name) && !firstInvalid) firstInvalid = form.elements[name];
+        });
+        if (firstInvalid) {
+          status.textContent = 'יש שדות שצריך לתקן לפני השליחה.';
+          status.classList.add('is-error');
+          firstInvalid.focus();
+          return;
+        }
+
+        // בוט שמילא את שדה המלכודת – מעבירים לדף התודה בלי לשלוח
+        if (form.elements.website.value) { window.location.href = 'thank-you.html'; return; }
+
+        var body = new URLSearchParams({
+          fullName: form.elements.fullName.value.trim(),
+          phone: form.elements.phone.value.trim(),
+          email: form.elements.email.value.trim(),
+          company: form.elements.company.value.trim()
+        });
+        // שדה רשות – נשלח רק אם נבחר ערך
+        if (form.elements.size.value) body.append('size', form.elements.size.value);
+
+        btn.disabled = true;
+        btn.textContent = 'שולח...';
+        status.textContent = 'שולח את הפרטים...';
+
+        fetch(WEBHOOK_URL, { method: 'POST', body: body })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            window.location.href = 'thank-you.html';
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'שליחה: חזרו אליי';
+            status.textContent = 'השליחה נכשלה. נסו שוב, או התקשרו אלינו: 052 822 9724';
+            status.classList.add('is-error');
+          });
+      });
+    })();
+  </script>
+
+  <!-- צ'אט Botpress -->
+  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+  <script src="https://files.bpcontent.cloud/2026/10/25/19/20261025190251-HSZT54RZ.js" defer></script>
+  <script>
+    // כפתור הצ'אט נמצא בתוך Shadow DOM של Botpress, לכן מזריקים לשם את העיצוב.
+    (function () {
+      var css = '@media (max-width:699px){.bpFabWrapper{bottom:12px!important;right:12px!important}}';
+      var tries = 0;
+      var timer = setInterval(function () {
+        var hosts = document.querySelectorAll('.bpChatContainer *');
+        for (var i = 0; i < hosts.length; i++) {
+          var host = hosts[i];
+          var root = host.shadowRoot;
+          if (!root || !root.querySelector('.bpFabWrapper')) continue;
+          clearInterval(timer);
+          var style = document.createElement('style');
+          style.textContent = css;
+          root.appendChild(style);
+          return;
+        }
+        if (++tries > 40) clearInterval(timer);
+      }, 250);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b1416; }
+      #root { width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-j7pz" id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-wk07" id="s1" data-composition-id="s1" data-composition-src="compositions/s1-hook.html" data-start="0" data-duration="3.7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-9tkj" id="s2" data-composition-id="s2" data-composition-src="compositions/s2-manual.html" data-start="3.7" data-duration="5.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-qswz" id="s3" data-composition-id="s3" data-composition-src="compositions/s3-chaos.html" data-start="9.0" data-duration="3.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-z9hp" id="s4" data-composition-id="s4" data-composition-src="compositions/s4-reveal.html" data-start="12.3" data-duration="2.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-y0kv" id="s5" data-composition-id="s5" data-composition-src="compositions/s5-ai.html" data-start="14.4" data-duration="5.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-3vkj" id="s6" data-composition-id="s6" data-composition-src="compositions/s6-checks.html" data-start="19.5" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-8l1j" id="s7" data-composition-id="s7" data-composition-src="compositions/s7-approve.html" data-start="22.1" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-rpuh" id="s8" data-composition-id="s8" data-composition-src="compositions/s8-end.html" data-start="25.7" data-duration="4.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio data-hf-id="hf-9mlb" id="vo" class="clip" src="assets/voice/vo.mp3" data-start="0" data-duration="29.84" data-track-index="2" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/bed.wav" data-start="0" data-duration="30" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-m9rp" id="sfx-pop1" class="clip" src="assets/sfx/pop.mp3" data-start="0.62" data-duration="1.4" data-track-index="3" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-ubz2" id="sfx-pop2" class="clip" src="assets/sfx/pop.mp3" data-start="1.72" data-duration="1.4" data-track-index="4" data-volume="0.3"></audio>
+      <audio data-hf-id="hf-q8ku" id="sfx-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.4" data-duration="2" data-track-index="3" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-dc9s" id="sfx-click" class="clip" src="assets/sfx/click.mp3" data-start="21.3" data-duration="2" data-track-index="4" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

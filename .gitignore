@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+*.pem
+
+# deploy / build
+.vercel
+node_modules/
+dist/
+build/
+
+# caches
+nexo-promo/.thumbnails/
+nexo-promo/.waveform-cache/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face { font-family: "Heebo"; src: url("assets/fonts/Heebo.ttf"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0b1416; font-family: "Heebo"; direction: rtl; overflow: hidden; }
+    #s4-wipe { position: absolute; left: 960px; top: 540px; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+      border-radius: 50%; background: #e8f2f0; }
+    #s4-lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 44px; direction: ltr; }
+    #s4-logo { width: 220px; height: 220px; }
+    #s4-word { font-family: "Outfit"; font-size: 190px; font-weight: 700; color: #0f5a5e; letter-spacing: -0.03em; }
+    #s4-line { position: absolute; left: 640px; top: 760px; width: 640px; height: 8px; border-radius: 4px; background: #9fdc8c; transform-origin: 100% 50%; }
+    #s4-sub { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-size: 46px; font-weight: 700; color: #33585b; }
+  </style>
+  <div data-hf-id="hf-2tvg" id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-a9wc" id="s4-wipe"></div>
+    <div data-hf-id="hf-04ps" id="s4-lock">
+      <img data-hf-id="hf-sey1" id="s4-logo" src="assets/nexo-logo.svg" alt="Nexo" />
+      <div data-hf-id="hf-qb2d" id="s4-word">Nexo</div>
+    </div>
+    <div data-hf-id="hf-enlr" id="s4-line"></div>
+    <div data-hf-id="hf-4r8c" id="s4-sub">בשביל זה נבנתה Nexo</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-wipe", { scale: 0 }, { scale: 60, duration: 0.6, ease: "power3.inOut" }, 0);
+    tl.fromTo("#s4-logo", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 0.45);
+    tl.fromTo("#s4-word", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.75);
+    tl.fromTo("#s4-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.0);
+    tl.fromTo("#s4-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.7);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

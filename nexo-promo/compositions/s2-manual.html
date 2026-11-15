@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Heebo"; src: url("assets/fonts/Heebo.ttf"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0b1416; font-family: "Heebo"; direction: rtl; overflow: hidden; }
+    .s2-card { position: absolute; top: 300px; width: 500px; height: 460px; border-radius: 32px; background: #132226;
+      border: 2px solid #26363a; padding: 44px 44px; color: #eef5f4; }
+    #s2-c1 { right: 150px; } #s2-c2 { right: 710px; } #s2-c3 { right: 1270px; background: #f2d65c; border: 0; color: #2b2410; }
+    .s2-num { font-size: 28px; font-weight: 700; color: #e5484d; letter-spacing: 0.04em; }
+    #s2-c3 .s2-num { color: #8a5a00; }
+    .s2-t { font-size: 46px; font-weight: 800; line-height: 1.15; margin-top: 14px; }
+    .s2-body { margin-top: 34px; font-size: 32px; font-weight: 500; color: #a9bfc1; line-height: 1.4; }
+    #s2-c3 .s2-body { color: #4a3d12; }
+    .s2-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    #s2-calc { font-size: 40px; font-weight: 700; color: #eef5f4; margin-top: 10px; }
+    #s2-q { color: #e5484d; }
+    #s2-ring { display: inline-flex; gap: 10px; margin-top: 18px; }
+    .s2-dot { width: 18px; height: 18px; border-radius: 50%; background: #e5484d; }
+    #s2-head { position: absolute; right: 150px; top: 130px; color: #f2f5f5; font-size: 60px; font-weight: 800; }
+  </style>
+  <div data-hf-id="hf-u16y" id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-a877" id="s2-head">ככה זה עובד היום</div>
+    <div data-hf-id="hf-2c3s" id="s2-c1" class="s2-card">
+      <div data-hf-id="hf-izmg" class="s2-num">01 · מחיר</div>
+      <div data-hf-id="hf-m8wf" class="s2-t">בודקים מחיר ביד</div>
+      <div data-hf-id="hf-ofuc" class="s2-body">מדרגת מחיר לפי סכום ההזמנה
+        <div data-hf-id="hf-syiz" id="s2-calc">40 יחידות. איזה מחיר? <span data-hf-id="hf-3wwc" id="s2-q">?</span></div></div>
+    </div>
+    <div data-hf-id="hf-d7lf" id="s2-c2" class="s2-card">
+      <div data-hf-id="hf-6kgg" class="s2-num">02 · מלאי</div>
+      <div data-hf-id="hf-a59h" class="s2-t">מתקשרים למחסן</div>
+      <div data-hf-id="hf-u3j0" class="s2-body">"יש לנו עוד FRESH?"
+        <div data-hf-id="hf-p18h" id="s2-ring"><div data-hf-id="hf-emy9" class="s2-dot"></div><div data-hf-id="hf-cko5" class="s2-dot"></div><div data-hf-id="hf-drl8" class="s2-dot"></div></div></div>
+    </div>
+    <div data-hf-id="hf-99he" id="s2-c3" class="s2-card">
+      <div data-hf-id="hf-86pf" class="s2-num">03 · אישור</div>
+      <div data-hf-id="hf-r3by" class="s2-t">"סגור, תשלח"</div>
+      <div data-hf-id="hf-4g52" class="s2-body">אושר בטלפון.<br data-hf-id="hf-x5px">בלי תיעוד.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-head", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#s2-c1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s2-q", { scale: 1 }, { scale: 1.4, duration: 0.2, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.5);
+    tl.fromTo("#s2-c2", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.55);
+    tl.fromTo(".s2-dot", { opacity: 0.2 }, { opacity: 1, duration: 0.25, stagger: 0.2, repeat: 2, yoyo: true, ease: "none" }, 1.9);
+    tl.fromTo("#s2-c3", { opacity: 0, y: 80, rotation: 0 }, { opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "back.out(1.6)" }, 3.55);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

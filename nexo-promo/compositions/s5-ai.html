@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "Heebo"; src: url("assets/fonts/Heebo.ttf"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #e8f2f0; font-family: "Heebo"; direction: rtl; overflow: hidden; }
+    #s5-tag { position: absolute; right: 150px; top: 110px; background: #0f5a5e; color: #e8f2f0; font-size: 28px; font-weight: 700;
+      padding: 8px 22px; border-radius: 99px; }
+    #s5-head { position: absolute; right: 150px; top: 170px; color: #0b2e30; font-size: 64px; font-weight: 800; }
+    #s5-msg { position: absolute; right: 150px; top: 400px; width: 600px; background: #ffffff; color: #1b2b2d; font-size: 40px;
+      font-weight: 500; line-height: 1.4; padding: 34px 40px; border-radius: 36px 8px 36px 36px; box-shadow: 0 20px 60px rgba(15,90,94,0.14); }
+    .s5-hl { background: rgba(159,220,140,0); border-radius: 8px; padding: 0 6px; }
+    #s5-arrow { position: absolute; right: 790px; top: 520px; width: 160px; height: 8px; background: #0f5a5e; border-radius: 4px; transform-origin: 100% 50%; }
+    #s5-arrow:after { content: ""; position: absolute; left: -6px; top: -14px; border: 18px solid transparent; border-right: 26px solid #0f5a5e; border-left: 0; }
+    #s5-card { position: absolute; left: 150px; top: 330px; width: 760px; background: #ffffff; border-radius: 32px; padding: 40px 46px;
+      box-shadow: 0 30px 80px rgba(15,90,94,0.16); }
+    #s5-ct { font-size: 34px; font-weight: 800; color: #0f5a5e; }
+    #s5-cs { font-size: 28px; font-weight: 500; color: #5b7a7c; margin-top: 2px; }
+    .s5-r { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #e3ecea; padding: 22px 0;
+      font-size: 32px; font-weight: 600; color: #1b2b2d; }
+    .s5-r:first-of-type { margin-top: 20px; }
+    .s5-r b { font-weight: 800; color: #0f5a5e; direction: ltr; unicode-bidi: isolate; }
+    .s5-k { color: #5b7a7c; font-weight: 500; }
+  </style>
+  <div data-hf-id="hf-4473" id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-czks" id="s5-tag">AI</div>
+    <div data-hf-id="hf-wjxe" id="s5-head">ההודעה הופכת לטיוטת הזמנה</div>
+    <div data-hf-id="hf-rjq6" id="s5-msg">אחי תביא 40 <span data-hf-id="hf-rmb3" id="s5-h1" class="s5-hl">פרש</span> ו24 מבשם רצפות <span data-hf-id="hf-h7ai" id="s5-h2" class="s5-hl">ספא</span></div>
+    <div data-hf-id="hf-3c4l" id="s5-arrow"></div>
+    <div data-hf-id="hf-vpc8" id="s5-card">
+      <div data-hf-id="hf-mgeu" id="s5-ct">Nexo · טיוטת הזמנה</div>
+      <div data-hf-id="hf-ex32" id="s5-cs">ממתין לאישור איש המכירות</div>
+      <div data-hf-id="hf-hh97" id="s5-r1" class="s5-r"><span data-hf-id="hf-w9sw" class="s5-k">לקוח</span><span data-hf-id="hf-4zb2">חנות ניקיון · נתניה</span></div>
+      <div data-hf-id="hf-6lrk" id="s5-r2" class="s5-r"><span data-hf-id="hf-ala8">KOALA FRESH נוזל כביסה</span><b data-hf-id="hf-df4m">× 40</b></div>
+      <div data-hf-id="hf-7dfd" id="s5-r3" class="s5-r"><span data-hf-id="hf-lo4x">מבשם רצפות SPA</span><b data-hf-id="hf-saj0">× 24</b></div>
+      <div data-hf-id="hf-ypji" id="s5-r4" class="s5-r"><span data-hf-id="hf-5m8r" class="s5-k">מועד מבוקש</span><span data-hf-id="hf-ch4c">יום חמישי</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-tag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+    tl.fromTo("#s5-head", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s5-msg", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s5-h1", { backgroundColor: "rgba(159,220,140,0)" }, { backgroundColor: "rgba(159,220,140,0.9)", duration: 0.25 }, 3.9);
+    tl.fromTo("#s5-h2", { backgroundColor: "rgba(159,220,140,0)" }, { backgroundColor: "rgba(159,220,140,0.9)", duration: 0.25 }, 4.4);
+    tl.fromTo("#s5-arrow", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s5-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.1);
+    ["#s5-r1", "#s5-r2", "#s5-r3", "#s5-r4"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.5 + i * 0.35);
+    });
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

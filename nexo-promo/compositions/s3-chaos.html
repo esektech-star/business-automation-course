@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "Heebo"; src: url("assets/fonts/Heebo.ttf"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0b1416; font-family: "Heebo"; direction: rtl; overflow: hidden; }
+    #s3-sheet { position: absolute; left: 260px; top: 200px; width: 1400px; border-radius: 24px; overflow: hidden;
+      background: #132226; border: 2px solid #26363a; }
+    .s3-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; height: 96px; border-bottom: 2px solid #1e2f33; }
+    .s3-row div { display: flex; align-items: center; padding: 0 32px; font-size: 32px; font-weight: 500; color: #c9d8d9; }
+    .s3-h div { color: #7f989b; font-weight: 700; font-size: 28px; background: #16292d; }
+    .s3-bad { color: #ff8a8d !important; background: rgba(229,72,77,0.14); font-weight: 700 !important; }
+    .s3-ltr { direction: ltr; unicode-bidi: isolate; }
+    #s3-head { position: absolute; right: 260px; top: 830px; color: #f2f5f5; font-size: 64px; font-weight: 800; }
+    #s3-head span { color: #e5484d; }
+  </style>
+  <div data-hf-id="hf-3xc5" id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-3rk9" id="s3-sheet">
+      <div data-hf-id="hf-d23m" class="s3-row s3-h"><div data-hf-id="hf-u4ux">לקוח</div><div data-hf-id="hf-00m6">סכום</div><div data-hf-id="hf-tzhi">שולם?</div><div data-hf-id="hf-c2vb">יצא מהמחסן?</div></div>
+      <div data-hf-id="hf-i6xh" class="s3-row"><div data-hf-id="hf-07n5">חנות ניקיון · נתניה</div><div data-hf-id="hf-nvq8" class="s3-ltr">₪ 1,840</div><div data-hf-id="hf-zoyi" id="s3-x1">?</div><div data-hf-id="hf-bs8n" id="s3-x2">?</div></div>
+      <div data-hf-id="hf-qxft" class="s3-row"><div data-hf-id="hf-q2a8">מרקט · טבריה</div><div data-hf-id="hf-xvnr" class="s3-ltr">₪ 3,120</div><div data-hf-id="hf-053o" id="s3-x3">?</div><div data-hf-id="hf-61zu">כן</div></div>
+      <div data-hf-id="hf-s4cw" class="s3-row"><div data-hf-id="hf-b0x2">סיטונאי · באר שבע</div><div data-hf-id="hf-2tcp" id="s3-x4">?</div><div data-hf-id="hf-kiso">חלקי?</div><div data-hf-id="hf-rh0u" id="s3-x5">?</div></div>
+      <div data-hf-id="hf-rq1v" class="s3-row"><div data-hf-id="hf-7wb1">חנות · כרמיאל</div><div data-hf-id="hf-jo2m" class="s3-ltr">₪ 960</div><div data-hf-id="hf-kn4b" id="s3-x6">?</div><div data-hf-id="hf-hv6w" id="s3-x7">?</div></div>
+    </div>
+    <div data-hf-id="hf-jh1h" id="s3-head">מי שילם? <span data-hf-id="hf-v3e7">ומה באמת יצא?</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-sheet", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0);
+    ["#s3-x1", "#s3-x3", "#s3-x4", "#s3-x2", "#s3-x6", "#s3-x5", "#s3-x7"].forEach((id, i) => {
+      tl.fromTo(id, { backgroundColor: "rgba(229,72,77,0)", color: "#c9d8d9" },
+        { backgroundColor: "rgba(229,72,77,0.18)", color: "#ff8a8d", duration: 0.15, ease: "none" }, 0.5 + i * 0.18);
+    });
+    tl.fromTo("#s3-head", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s3-sheet", { rotation: 0 }, { rotation: -1.5, duration: 1.6, ease: "sine.inOut" }, 1.2);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

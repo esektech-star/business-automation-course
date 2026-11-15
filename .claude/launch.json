@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "atlas-landing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\USER\\AppData\\Local\\Temp\\claude\\C--Users-USER-OneDrive---------------claude--------------------\\f7c72b3b-86f1-4c38-9565-a4faf57329e0\\scratchpad\\serve.js", "C:\\Users\\USER\\OneDrive\\שולחן העבודה\\.claude\\קורס אוטומציה עסקית\\atlas-landing"],
+      "port": 5173
+    },
+    {
+      "name": "atlas-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\Users\\USER\\OneDrive\\שולחן העבודה\\.claude\\קורס אוטומציה עסקית\\atlas-app", "run", "dev"],
+      "port": 8080
+    }
+  ]
+}

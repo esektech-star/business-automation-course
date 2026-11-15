@@ -1,0 +1,29 @@
+<template>
+  <style>
+    @font-face { font-family: "Heebo"; src: url("assets/fonts/Heebo.ttf"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f5a5e; font-family: "Heebo"; direction: rtl; overflow: hidden; }
+    #s8-lock { position: absolute; left: 0; right: 0; top: 250px; display: flex; align-items: center; justify-content: center; gap: 36px; direction: ltr; }
+    #s8-logo { width: 170px; height: 170px; border-radius: 40px; box-shadow: 0 0 0 4px rgba(232,242,240,0.35); }
+    #s8-word { font-family: "Outfit"; font-size: 150px; font-weight: 700; color: #e8f2f0; letter-spacing: -0.03em; }
+    #s8-line { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-size: 58px; font-weight: 800; color: #e8f2f0; }
+    #s8-sub { position: absolute; left: 0; right: 0; top: 605px; text-align: center; font-size: 34px; font-weight: 500; color: #b9d6d2; }
+    #s8-cta { position: absolute; left: 760px; width: 400px; top: 730px; height: 110px; border-radius: 99px; background: #9fdc8c;
+      color: #0b2e30; font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div data-hf-id="hf-rq2o" id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-8y3g" id="s8-lock"><img data-hf-id="hf-ak8t" id="s8-logo" src="assets/nexo-logo.svg" alt="Nexo" /><div data-hf-id="hf-oa9d" id="s8-word">Nexo</div></div>
+    <div data-hf-id="hf-jj3v" id="s8-line">מההודעה ועד שהכסף נכנס</div>
+    <div data-hf-id="hf-6n1k" id="s8-sub">מכירות · מלאי · אספקה · גבייה, במערכת אחת</div>
+    <div data-hf-id="hf-6qkq" id="s8-cta">דברו איתנו</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-logo", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 0);
+    tl.fromTo("#s8-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s8-line", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.7);
+    tl.fromTo("#s8-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1);
+    tl.fromTo("#s8-cta", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 2.0);
+    tl.to("#s8-cta", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.8);
+    window.__timelines["s8"] = tl;
+  </script>
+</template>
