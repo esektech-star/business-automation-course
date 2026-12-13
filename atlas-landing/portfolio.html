@@ -114,6 +114,11 @@
     .tile h3 { font-size: 1.15rem; margin: 2px 0 6px; }
     .tile p { margin: 0; }
     .tile .slot { min-height: 150px; margin: 14px 14px 0; }
+    .frame { margin: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; align-self: start; box-shadow: 0 6px 18px rgba(11,58,61,.08); }
+    .frame img { width: 100%; height: auto; }
+    .tile .frame { margin: 14px 14px 0; max-height: 230px; }
+    .tile .frame img { object-fit: cover; object-position: top; height: 230px; }
+    .tile .frame.tall img { object-fit: contain; background: #F3F8F7; }
     .w3 { grid-column: span 3; } .w2 { grid-column: span 2; } .w4 { grid-column: span 4; }
     .tile.video { background: var(--teal); color: #E8F4F2; border-color: var(--teal); }
     .tile.video h3, .tile.video .mono { color: #fff; }
@@ -322,7 +327,7 @@
               <p class="built"><b>מה בניתי:</b> טופס טיוטה, חילוץ AI מהודעה בעברית, ושורות עם ביטחון נמוך שמחכות לאישור לפני שליחה.</p>
               <ul class="chips"><li>Lovable</li><li>AI</li><li>Make</li></ul>
             </div>
-            <div class="slot">צילום מסך: מסך הטיוטה וחילוץ ה-AI</div>
+            <figure class="frame"><img src="img/shots/intake.jpg" alt="מסך הזמנה חדשה במערכת: הודעת WhatsApp מודבקת בתיבה, ומתחת כרטיסי הלקוחות, שהשמות שלהם מטושטשים" width="800" height="499" loading="lazy"></figure>
           </div>
         </li>
         <li class="stop">
@@ -361,7 +366,7 @@
               <p class="built"><b>מה בניתי:</b> משימת ליקוט, אישור כמויות, היסטוריית תנועות ומלאי זמין מול מלאי שמור.</p>
               <ul class="chips"><li>Lovable</li><li>Supabase</li></ul>
             </div>
-            <div class="slot">צילום מסך: הליקוט ותנועות המלאי</div>
+            <figure class="frame"><img src="img/shots/inventory.jpg" alt="מסך המלאי במערכת: טבלת מוצרי קואלה עם מלאי פיזי, שמור וזמין" width="800" height="499" loading="lazy"></figure>
           </div>
         </li>
         <li class="stop">
@@ -374,7 +379,7 @@
               <p class="built"><b>מה בניתי:</b> תשלומים חלקיים, רישום צ'קים, התראות לפני מועד התשלום, ותחזית לפי נוסחה קבועה שה-AI רק מסביר.</p>
               <ul class="chips"><li>Lovable</li><li>Supabase</li><li>AI</li></ul>
             </div>
-            <div class="slot">צילום מסך: הגבייה או תחזית הייצור</div>
+            <figure class="frame"><img src="img/shots/forecast.jpg" alt="מסך תחזית הייצור במערכת: נוסחה קבועה לכל מוצר וכפתור הסבר AI" width="800" height="499" loading="lazy"></figure>
           </div>
         </li>
       </ol>
@@ -406,7 +411,7 @@
         </article>
 
         <article class="tile w2">
-          <div class="slot">צילום מסך: מסמך האפיון</div>
+          <figure class="frame"><img src="img/shots/spec.jpg" alt="עמוד הפתיחה של מסמך האפיון Atlas Smart Operations" width="800" height="499" loading="lazy"></figure>
           <div class="body">
             <span class="mono">SPEC</span>
             <h3>מסמך האפיון</h3>
@@ -424,7 +429,7 @@
         </article>
 
         <article class="tile w3">
-          <div class="slot">צילום מסך: רכיב השיחה פתוח בדף</div>
+          <figure class="frame tall"><img src="img/shots/chat.jpg" alt="חלון השיחה של Nexo Assistant בדף הנחיתה, עם תשובה על אישור המנהל" width="282" height="434" loading="lazy"></figure>
           <div class="body">
             <span class="mono">CHAT · BOTPRESS</span>
             <h3>Nexo Assistant</h3>
@@ -442,7 +447,7 @@
         </article>
 
         <article class="tile w3">
-          <div class="slot">צילום מסך: שקף מהמצגת</div>
+          <figure class="frame"><img src="img/shots/deck.jpg" alt="שקף מהמצגת: אוטומציה מחשבת, AI מבין, האדם מחליט" width="634" height="302" loading="lazy"></figure>
           <div class="body">
             <span class="mono">DECK · GAMMA</span>
             <h3>המצגת השיווקית</h3>
@@ -572,7 +577,7 @@
         <a class="stub" href="media/nexo-promo.mp4"><b>הסרטון</b><small>nexo-promo.mp4</small></a>
         <a class="stub" href="https://atlas-erp.lovable.app"><b>המערכת</b><small>atlas-erp.lovable.app</small></a>
         <a class="stub" href="https://gamma.app/docs/Nexo-WhatsApp--z8n3r6k28d48pbv"><b>המצגת</b><small>gamma.app</small></a>
-        <span class="stub todo"><b>מסמך האפיון</b><small>[link]</small></span>
+        <a class="stub" href="spec.html"><b>מסמך האפיון</b><small>spec.html</small></a>
       </div>
       <div class="reflect">
         <h3>מה הייתי עושה אחרת</h3>
