@@ -597,29 +597,58 @@
     })();
   </script>
 
-  <!-- צ'אט Botpress -->
-  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-  <script src="https://files.bpcontent.cloud/2026/10/25/19/20261025190251-HSZT54RZ.js" defer></script>
+  <!-- צ'אט Botpress: Nexo Assistant -->
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
   <script>
-    // כפתור הצ'אט נמצא בתוך Shadow DOM של Botpress, לכן מזריקים לשם את העיצוב.
-    (function () {
-      var css = '@media (max-width:699px){.bpFabWrapper{bottom:12px!important;right:12px!important}}';
-      var tries = 0;
-      var timer = setInterval(function () {
-        var hosts = document.querySelectorAll('.bpChatContainer *');
-        for (var i = 0; i < hosts.length; i++) {
-          var host = hosts[i];
-          var root = host.shadowRoot;
-          if (!root || !root.querySelector('.bpFabWrapper')) continue;
-          clearInterval(timer);
-          var style = document.createElement('style');
-          style.textContent = css;
-          root.appendChild(style);
-          return;
-        }
-        if (++tries > 40) clearInterval(timer);
-      }, 250);
-    })();
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/894b1d8d-bf1b-45f5-aeda-5129b750205f/config")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        VdkEdgeWebchat.mount(Object.assign({}, data.webchat, {
+          mode: "bubble",
+          baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+          botId: "894b1d8d-bf1b-45f5-aeda-5129b750205f",
+          // מיתוג Nexo: צבע, לוגו ושפה
+          botName: "Nexo",
+          description: "העוזר הדיגיטלי של Nexo",
+          avatarUrl: "https://flow-nexo.vercel.app/img/nexo-logo.svg",
+          fabImage: "https://flow-nexo.vercel.app/img/nexo-logo.svg",
+          color: "#0f5a5e",
+          theme: "light",
+          fontFamily: "Heebo, system-ui, sans-serif",
+          locale: "he",
+          calls: false,
+          strings: {
+            welcomeMessage: "במה אפשר לעזור?",
+            disclaimerText: "אתם משוחחים עם עוזר AI.",
+            askBot: "כתבו ל-{name}",
+            placeholder: "כתבו הודעה…",
+            send: "שליחה",
+            close: "סגירה",
+            openChat: "פתיחת הצ'אט",
+            stopGenerating: "עצירה",
+            scrollToBottom: "גלילה למטה",
+            more: "עוד",
+            typing: "מקליד…",
+            copy: "העתקה",
+            sources: "מקורות",
+            source: "מקור",
+            usedSource: "מקור אחד",
+            usedSources: "{count} מקורות",
+            connecting: "מתחבר…",
+            reconnecting: "מתחבר מחדש…",
+            tryAgain: "נסו שוב",
+            unavailableDefault: "יש לנו תקלה רגעית. נסו שוב בעוד רגע, או התקשרו: 052 822 9724",
+            rateLimited: "רגע, נשלחו הרבה הודעות ברצף. נסו שוב בעוד רגע.",
+            voice: "הכתבה",
+            stopVoice: "עצירת הכתבה",
+            voiceListening: "מקשיב…",
+            today: "היום",
+            yesterday: "אתמול",
+            you: "אתם"
+          }
+        }));
+      });
   </script>
 </body>
 </html>
