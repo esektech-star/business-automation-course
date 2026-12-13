@@ -3,504 +3,588 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>פורטפוליו Nexo</title>
-  <meta name="description" content="פורטפוליו פרויקט הגמר: Nexo, מערכת AI ואוטומציה שהופכת הזמנה מוואטסאפ לטיוטה מתומחרת עם אישור מנהל, שנבנתה עבור אטלאס.">
-  <meta property="og:title" content="פורטפוליו Nexo · פרויקט הגמר">
-  <meta property="og:description" content="מההודעה בוואטסאפ ועד שהכסף נכנס: הבעיה, הפתרון, הארכיטקטורה ומה בניתי.">
+  <title>Nexo · תיק הפרויקט</title>
+  <meta name="description" content="פרויקט הגמר שלי: Nexo, מערכת AI ואוטומציה שהופכת הודעת וואטסאפ להזמנה מתומחרת עם אישור מנהל, שנבנתה עבור אטלאס.">
+  <meta property="og:title" content="Nexo · תיק הפרויקט">
+  <meta property="og:description" content="הודעת וואטסאפ אחת, וכל מה שבניתי כדי שתהפוך להזמנה.">
   <meta property="og:image" content="https://flow-nexo.vercel.app/img/og-image.png?v=4">
   <link rel="icon" href="img/nexo-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Karantina:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <script src="a11y.js"></script>
   <style>
     :root {
       color-scheme: light dark;
-      --bg:   light-dark(#F3F8F7, #06292B);
-      --card: light-dark(#FFFFFF, #0B3A3D);
-      --soft: light-dark(#E6F2F0, #08312F);
-      --ink:  light-dark(#0B3A3D, #E8F4F2);
-      --text: light-dark(#28474A, #CFE2DF);
-      --mute: light-dark(#55716F, #9FBDB9);
-      --line: light-dark(#D3E3E1, #1C5457);
-      --acc:  #0F5A5E;
-      --accx: light-dark(#0B4548, #9FDC8C);
-      --pill: light-dark(#E6F2F0, #114A4D);
-      --radius: 16px;
+      --paper: light-dark(#F6F3EC, #0D1F20);
+      --sheet: light-dark(#FFFDF8, #132B2C);
+      --ink:   light-dark(#0B3A3D, #EAF3F1);
+      --text:  light-dark(#2F4A4B, #C9DCD9);
+      --mute:  light-dark(#6B7F7D, #93AEAA);
+      --rule:  light-dark(#DCD6C8, #24474A);
+      --teal:  #0F5A5E;
+      --mint:  light-dark(#2E8B57, #9FDC8C);
+      --warn:  light-dark(#B45309, #F2B35B);
+      --chat:  light-dark(#DCF5D4, #1E4A3A);
+      --display: "Karantina", "Heebo", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: Heebo, "Segoe UI", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.75;
-    }
-    a { color: var(--accx); }
-    :focus-visible { outline: 3px solid #9FDC8C; outline-offset: 3px; border-radius: 6px; }
-    .skip { position: absolute; inset-inline-start: -999px; top: 8px; background: var(--card); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+    body { margin: 0; background: var(--paper); color: var(--text); font-family: Heebo, "Segoe UI", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.7; }
+    a { color: var(--teal); }
+    @media (prefers-color-scheme: dark) { a { color: var(--mint); } }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+    img, video { max-width: 100%; display: block; }
+    .skip { position: absolute; inset-inline-start: -999px; top: 8px; background: var(--sheet); padding: 8px 14px; z-index: 10; }
     .skip:focus { inset-inline-start: 8px; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    h1, h2, h3 { color: var(--ink); line-height: 1.3; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+    .mono { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; color: var(--mute); direction: ltr; unicode-bidi: isolate; }
+    h1, h2, h3 { color: var(--ink); margin: 0; }
+    h2.big { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; margin-bottom: 10px; }
+    .kicker { font-weight: 700; color: var(--teal); margin: 0 0 6px; }
+    @media (prefers-color-scheme: dark) { .kicker { color: var(--mint); } }
+    section { padding: 72px 0; }
+    .intro { max-width: 62ch; margin: 0 0 32px; }
 
-    /* כותרת */
-    header.hero { padding: 56px 0 40px; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: start; }
-    .eyebrow { color: var(--accx); font-weight: 700; font-size: .95rem; margin: 0 0 14px; }
-    .brand { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
-    .brand img { width: 64px; height: 64px; }
-    .brand span { font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.01em; }
-    .tagline { font-size: 1.3rem; color: var(--ink); margin: 0 0 22px; max-width: 34ch; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-    .chips li { background: var(--pill); color: var(--ink); border-radius: 99px; padding: 4px 14px; font-size: .9rem; }
-    .flowcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; }
-    .flowcard h2 { font-size: 1rem; color: var(--accx); margin: 0 0 12px; }
-    .flowcard ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-    .flowcard li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 8px 0; }
-    .flowcard li + li { border-top: 1px dashed var(--line); }
-    .flowcard li::before { content: counter(s); grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; background: var(--acc); color: #fff; display: grid; place-items: center; font-weight: 700; }
-    .flowcard b { color: var(--ink); }
-    .flowcard small { color: var(--mute); font-size: .9rem; }
+    /* סרגל עליון */
+    .bar { border-bottom: 1px solid var(--rule); }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+    .bar .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); text-decoration: none; font-size: 1.15rem; }
+    .bar .logo img { width: 34px; height: 34px; }
 
-    /* פרקים */
-    section.chapter { padding: 44px 0; border-top: 1px solid var(--line); }
-    .num { font-weight: 800; color: var(--accx); font-size: .95rem; margin: 0; }
-    .chapter > .wrap > h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 4px 0 14px; }
-    .lead { font-size: 1.2rem; color: var(--ink); max-width: 60ch; }
-    .prose { max-width: 70ch; }
+    /* פתיחה */
+    .hero { padding: 64px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.2rem, 8vw, 5.6rem); line-height: .95; margin: 10px 0 20px; }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    @media (prefers-color-scheme: dark) { .hero h1 em { color: var(--mint); } }
+    .hero p.sub { font-size: 1.2rem; max-width: 40ch; margin: 0 0 26px; color: var(--ink); }
+    .meta { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 28px; justify-content: start; margin: 0; }
+    .meta dt { font-size: .8rem; color: var(--mute); }
+    .meta dd { margin: 0; font-weight: 700; color: var(--ink); }
 
-    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .98rem; }
-    th, td { text-align: start; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-    th { background: var(--soft); color: var(--ink); }
-    tr:last-child td { border-bottom: 0; }
-    td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .tag { display: inline-block; font-size: .78rem; padding: 1px 8px; border-radius: 99px; background: light-dark(#FFF3D6, #4A3B0F); color: light-dark(#7A5200, #FFD98A); margin-inline-start: 6px; }
-    .table-wrap { overflow-x: auto; }
+    .convert { position: relative; }
+    .bubble { background: var(--chat); color: var(--ink); border-radius: 14px 14px 4px 14px; padding: 12px 16px 8px; width: fit-content; max-width: 90%; margin-inline-start: auto; box-shadow: 0 2px 0 rgba(0,0,0,.06); }
+    .bubble small { display: block; text-align: left; font-family: var(--mono); font-size: .7rem; color: var(--mute); }
+    .arrow-down { text-align: center; font-family: var(--mono); color: var(--mute); font-size: .8rem; margin: 14px 0; }
+    .arrow-down::before { content: ""; display: block; width: 2px; height: 34px; margin: 0 auto 6px; background: repeating-linear-gradient(var(--rule) 0 5px, transparent 5px 10px); }
+    .ticket { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; position: relative; }
+    .ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 1px solid var(--rule); transform: translateY(-50%); }
+    .ticket::before { right: -10px; } .ticket::after { left: -10px; }
+    .ticket .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--rule); }
+    .ticket .row:last-of-type { border-bottom: 0; }
+    .stamp { position: absolute; left: 14px; bottom: -14px; transform: rotate(-8deg); border: 2.5px solid var(--mint); color: var(--mint); font-weight: 800; padding: 2px 12px; border-radius: 6px; background: var(--sheet); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-    .card .shot { aspect-ratio: 16 / 10; background: var(--soft); display: grid; place-items: center; overflow: hidden; }
-    .card .shot img, .card .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card .shot.logo img { object-fit: contain; padding: 28px; }
-    .card .shot.empty { border: 2px dashed var(--line); margin: 12px 12px 0; border-radius: 12px; aspect-ratio: auto; height: 180px; color: var(--mute); font-size: .9rem; text-align: center; padding: 12px; }
-    .card .body { padding: 16px 18px 18px; }
-    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
-    .card p { margin: 0 0 10px; }
-    .where { color: var(--mute); font-size: .85rem; }
-    .note { background: var(--soft); border-inline-start: 4px solid var(--acc); padding: 12px 16px; border-radius: 8px; margin-top: 18px; color: var(--ink); }
+    /* לפני / אחרי */
+    .ba { background: var(--sheet); border-block: 1px solid var(--rule); }
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+    .ba-col { padding: 28px 30px; }
+    .ba-col + .ba-col { border-inline-start: 1px solid var(--rule); background: light-dark(#F1F8F4, #10302C); }
+    .ba-col h3 { font-family: var(--display); font-size: 2.2rem; line-height: 1; margin-bottom: 14px; }
+    .ba-col ul { list-style: none; padding: 0; margin: 0; }
+    .ba-col li { padding: 9px 0 9px; padding-inline-start: 30px; position: relative; border-bottom: 1px dashed var(--rule); }
+    .ba-col li:last-child { border-bottom: 0; }
+    .ba-col li::before { position: absolute; inset-inline-start: 0; top: 9px; font-weight: 800; }
+    .before li::before { content: "✕"; color: var(--warn); }
+    .after li::before { content: "✓"; color: var(--mint); }
+    .principle { margin-top: 26px; font-size: 1.15rem; color: var(--ink); max-width: 70ch; }
+    .principle b { background: linear-gradient(transparent 60%, light-dark(#CDEBC2, #2C5A44) 60%); }
 
-    details.prompt { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
-    details.prompt summary { cursor: pointer; padding: 14px 18px; font-weight: 700; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-    details.prompt summary::-webkit-details-marker { display: none; }
-    details.prompt summary::after { content: "+"; color: var(--accx); font-size: 1.3rem; line-height: 1; }
-    details.prompt[open] summary::after { content: "−"; }
-    details.prompt summary small { display: block; font-weight: 400; color: var(--mute); }
-    details.prompt .in { padding: 0 18px 16px; }
-    details.prompt pre { white-space: pre-wrap; background: var(--soft); border-radius: 8px; padding: 12px 14px; font-family: inherit; font-size: .95rem; margin: 8px 0 0; }
+    /* המסלול */
+    .route { list-style: none; margin: 0; padding: 0; position: relative; }
+    .route::before { content: ""; position: absolute; top: 8px; bottom: 8px; inset-inline-start: 19px; width: 2px; background: repeating-linear-gradient(var(--teal) 0 8px, transparent 8px 14px); opacity: .5; }
+    .stop { position: relative; padding-inline-start: 64px; margin-bottom: 40px; }
+    .stop:last-child { margin-bottom: 0; }
+    .stop .dot { position: absolute; inset-inline-start: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; box-shadow: 0 0 0 6px var(--paper); }
+    .stop-card { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; }
+    .stop-card h3 { font-size: 1.35rem; margin: 4px 0 8px; }
+    .stop-card p { margin: 0 0 12px; }
+    .built { font-size: .95rem; border-top: 1px dashed var(--rule); padding-top: 10px; }
+    .built b { color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 12px 0 0; list-style: none; }
+    .chips li { font-family: var(--mono); font-size: .75rem; border: 1px solid var(--rule); border-radius: 6px; padding: 1px 8px; color: var(--ink); direction: ltr; }
+    .slot { border: 2px dashed var(--rule); border-radius: 12px; min-height: 190px; display: grid; place-items: center; text-align: center; color: var(--mute); font-size: .9rem; padding: 14px; background: repeating-linear-gradient(-45deg, transparent 0 12px, light-dark(#F0ECE2, #112627) 12px 24px); }
 
-    .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-    .cols2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 20px; }
-    .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
-    .box h3 { margin: 0 0 8px; font-size: 1.15rem; }
-    .box p { margin: 0 0 8px; }
-    .lesson { color: var(--ink); font-weight: 600; }
+    /* מאחורי הקלעים */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .tile { background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .tile .body { padding: 18px 20px 20px; }
+    .tile h3 { font-size: 1.15rem; margin: 2px 0 6px; }
+    .tile p { margin: 0; }
+    .tile .slot { min-height: 150px; margin: 14px 14px 0; }
+    .w3 { grid-column: span 3; } .w2 { grid-column: span 2; } .w4 { grid-column: span 4; }
+    .tile.video { background: var(--teal); color: #E8F4F2; border-color: var(--teal); }
+    .tile.video h3, .tile.video .mono { color: #fff; }
+    .tile.video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #06292B; }
+    .tile .shot { aspect-ratio: 1200 / 630; object-fit: cover; width: 100%; }
+    details.script { margin-top: 12px; }
+    details.script summary { cursor: pointer; font-weight: 700; color: #fff; }
 
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 99px; background: var(--acc); color: #fff; font-weight: 700; text-decoration: none; min-height: 44px; }
-    .btn:hover { background: #0B4548; }
-    .btn.off { background: transparent; color: var(--mute); border: 1.5px dashed var(--line); pointer-events: none; }
+    /* המפה */
+    .map { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; padding: 30px; }
+    .lane { display: flex; align-items: stretch; gap: 0; flex-wrap: nowrap; }
+    .node { flex: 1; border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; background: var(--paper); min-width: 0; }
+    .node.core { background: var(--teal); border-color: var(--teal); color: #E8F4F2; flex: 1.4; }
+    .node.core b, .node.core .mono { color: #fff; }
+    .node.later { border-style: dashed; border-color: var(--warn); }
+    .node b { display: block; color: var(--ink); }
+    .node span { font-size: .88rem; }
+    .link { flex: 0 0 38px; display: grid; place-items: center; color: var(--teal); font-size: 1.5rem; font-weight: 800; }
+    .lane-gap { margin-top: 30px; padding-top: 22px; border-top: 1px dashed var(--rule); }
+    .lane-label { font-size: .85rem; font-weight: 700; color: var(--mute); margin: 0 0 8px; }
+    .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: .9rem; color: var(--mute); }
+    .legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: middle; margin-inline-end: 6px; border: 1.5px solid var(--ink); }
+    .legend i.l { border: 1.5px dashed var(--warn); }
+    .legend i.c { background: var(--teal); border-color: var(--teal); }
 
-    .placeholder { color: var(--mute); border: 2px dashed var(--line); border-radius: 12px; padding: 16px 18px; }
-    footer { border-top: 1px solid var(--line); padding: 28px 0 60px; color: var(--mute); font-size: .92rem; }
+    /* שרשרת ההנחיות */
+    .chain { list-style: none; padding: 0; margin: 0; counter-reset: c; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .chain li { counter-increment: c; background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; position: relative; }
+    .chain li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono); font-size: .8rem; color: var(--teal); display: block; margin-bottom: 2px; }
+    @media (prefers-color-scheme: dark) { .chain li::before { color: var(--mint); } }
+    .chain h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .chain p { margin: 0; font-size: .93rem; }
+    .chain .fix { margin-top: 8px; color: var(--ink); font-size: .9rem; border-inline-start: 3px solid var(--mint); padding-inline-start: 10px; }
+    .rule-of-thumb { margin-top: 22px; font-family: var(--display); font-size: 2rem; line-height: 1.1; color: var(--ink); max-width: 30ch; }
+
+    /* תקלות */
+    .incidents { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .incident { background: var(--sheet); border: 1px solid var(--rule); border-top: 6px solid var(--warn); border-radius: 12px; padding: 0 0 18px; }
+    .incident header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px dashed var(--rule); }
+    .incident .status { font-size: .8rem; font-weight: 700; color: var(--mint); border: 1.5px solid currentColor; border-radius: 99px; padding: 0 10px; }
+    .incident h3 { font-size: 1.25rem; padding: 14px 20px 4px; }
+    .incident dl { margin: 0; padding: 0 20px; }
+    .incident dt { font-size: .8rem; font-weight: 700; color: var(--mute); margin-top: 10px; }
+    .incident dd { margin: 2px 0 0; }
+    .incident dd.lesson { color: var(--ink); font-weight: 700; }
+
+    /* אחריות */
+    .stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .seal { text-align: center; padding: 10px; }
+    .seal .ring { width: 108px; height: 108px; margin: 0 auto 14px; border-radius: 50%; border: 3px double var(--teal); display: grid; place-items: center; font-family: var(--display); font-size: 1.9rem; color: var(--teal); transform: rotate(-6deg); }
+    @media (prefers-color-scheme: dark) { .seal .ring { color: var(--mint); border-color: var(--mint); } }
+    .seal p { margin: 0 auto; max-width: 32ch; }
+
+    /* סיום */
+    .end { background: var(--ink); color: light-dark(#D7E7E4, #0B3A3D); }
+    @media (prefers-color-scheme: dark) { .end { background: #E8F4F2; } }
+    .end h2.big, .end h3 { color: light-dark(#fff, #06292B); }
+    .stubs { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 44px; }
+    .stub { display: inline-flex; flex-direction: column; min-width: 150px; padding: 10px 18px; border-radius: 10px; border: 1.5px dashed currentColor; text-decoration: none; color: inherit; min-height: 44px; }
+    .stub b { font-size: 1.05rem; }
+    .stub small { font-family: var(--mono); font-size: .72rem; opacity: .75; direction: ltr; text-align: right; }
+    a.stub { border-style: solid; background: light-dark(#fff, #06292B); color: light-dark(#0B3A3D, #E8F4F2); border-color: transparent; }
+    a.stub:hover { outline: 3px solid var(--mint); }
+    .stub.todo { opacity: .7; }
+    .reflect { border-top: 1px dashed currentColor; padding-top: 22px; max-width: 70ch; }
+    .reflect p { margin: 6px 0 0; opacity: .85; }
+    footer { padding: 26px 0 70px; font-size: .9rem; color: var(--mute); }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .ba-grid, .stop-card, .incidents { grid-template-columns: 1fr; }
+      .ba-col + .ba-col { border-inline-start: 0; border-top: 1px solid var(--rule); }
+      .bento { grid-template-columns: 1fr; }
+      .w2, .w3, .w4 { grid-column: auto; }
+      .chain { grid-template-columns: 1fr 1fr; }
+      .stamps { grid-template-columns: 1fr; }
+      .lane { flex-direction: column; }
+      .link { flex-basis: 28px; transform: rotate(-90deg); }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .chain { grid-template-columns: 1fr; }
+      section { padding: 54px 0; }
+      .map { padding: 18px; }
+      .stop { padding-inline-start: 54px; }
+    }
 
     /* תפריט נגישות (מתוך styles.css של דף הנחיתה) */
-    .a11y-widget { --primary:#0F5A5E; --primary-dark:#0B4548; --navy:#0B3A3D; --border:#D3E3E1; --text:#0B3A3D; --bg:#F3F8F7; }
+    .a11y-widget { --primary:#0F5A5E; --primary-dark:#0B4548; --navy:#0B3A3D; --border:#D3E3E1; --text:#0B3A3D; --bg:#F3F8F7; --radius:16px; }
     .a11y-widget { position: fixed; left: 16px; bottom: 16px; z-index: 200; }
-    .a11y-toggle {
-      width: 56px; height: 56px;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      background: var(--primary);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-    }
+    .a11y-toggle { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 3px solid #fff; background: var(--primary); color: #fff; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
     .a11y-toggle:hover { background: var(--primary-dark); }
     .a11y-toggle svg { width: 30px; height: 30px; }
-    .a11y-panel {
-      position: absolute;
-      left: 0;
-      bottom: 68px;
-      width: min(320px, calc(100vw - 32px));
-      max-height: calc(100vh - 110px);
-      overflow-y: auto;
-      background: #fff;
-      color: var(--text);
-      border: 2px solid var(--navy);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
-      font-size: 1rem;
-      line-height: 1.4;
-    }
+    .a11y-panel { position: absolute; left: 0; bottom: 68px; width: min(320px, calc(100vw - 32px)); max-height: calc(100vh - 110px); overflow-y: auto; background: #fff; color: var(--text); border: 2px solid var(--navy); border-radius: var(--radius); padding: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.3); font-size: 1rem; line-height: 1.4; }
     .a11y-panel[hidden] { display: none; }
     .a11y-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .a11y-title { margin: 0; font-size: 1.15rem; color: var(--navy); }
-    .a11y-close {
-      width: 40px; height: 40px;
-      border: 0; border-radius: 8px;
-      background: var(--bg);
-      color: var(--navy);
-      font-size: 1.6rem; line-height: 1;
-      cursor: pointer;
-    }
+    .a11y-close { width: 40px; height: 40px; border: 0; border-radius: 8px; background: var(--bg); color: var(--navy); font-size: 1.6rem; line-height: 1; cursor: pointer; }
     .a11y-group { margin-bottom: 12px; }
     .a11y-group-label { display: block; font-weight: 700; margin-bottom: 6px; }
     .a11y-size { display: flex; align-items: center; gap: 8px; }
     .a11y-size .a11y-btn { flex: 1; }
     .a11y-size-value { min-width: 52px; text-align: center; font-weight: 700; }
     .a11y-list { display: grid; gap: 8px; margin-bottom: 12px; }
-    .a11y-btn {
-      min-height: 44px;
-      padding: 8px 12px;
-      font: inherit;
-      font-weight: 600;
-      text-align: start;
-      color: var(--navy);
-      background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-    }
+    .a11y-btn { min-height: 44px; padding: 8px 12px; font: inherit; font-weight: 600; text-align: start; color: var(--navy); background: var(--bg); border: 2px solid var(--border); border-radius: 10px; cursor: pointer; }
     .a11y-btn:hover { border-color: var(--primary); }
     .a11y-opt[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
     .a11y-opt[aria-pressed="true"]::after { content: " ✓"; }
     .a11y-reset { width: 100%; text-align: center; margin-bottom: 10px; }
     .a11y-statement { display: block; text-align: center; font-weight: 600; }
-    
-    /* מצבי נגישות שהגולש מפעיל */
     html.a11y-links a { text-decoration: underline !important; text-decoration-thickness: 2px !important; outline: 2px dashed currentColor; outline-offset: 2px; }
-    html.a11y-font body,
-    html.a11y-font body * { font-family: Arial, "Segoe UI", sans-serif !important; }
-    html.a11y-spacing body * { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.9 !important; }
+    html.a11y-font body, html.a11y-font body * { font-family: Arial, "Segoe UI", sans-serif !important; }
+    html.a11y-spacing body * { letter-spacing: .12em !important; word-spacing: .16em !important; line-height: 1.9 !important; }
     html.a11y-noanim *, html.a11y-noanim *::before, html.a11y-noanim *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    html.a11y-noanim { scroll-behavior: auto !important; }
-    
-    html.a11y-contrast body,
-    html.a11y-contrast body *:not(svg):not(path):not(circle):not(rect) {
-      background: #000 !important;
-      color: #fff !important;
-      border-color: #fff !important;
-      box-shadow: none !important;
-    }
-    html.a11y-contrast .hero::before, html.a11y-contrast .hero::after, html.a11y-contrast .why::before { display: none; }
+    html.a11y-contrast body, html.a11y-contrast body *:not(svg):not(path):not(circle):not(rect) { background: #000 !important; color: #fff !important; border-color: #fff !important; box-shadow: none !important; }
     html.a11y-contrast a, html.a11y-contrast a * { color: #ffeb3b !important; }
-
-    @media (max-width: 860px) {
-      .hero-grid, .cols3, .cols2 { grid-template-columns: 1fr; }
-      header.hero { padding-top: 36px; }
-      td:first-child { white-space: normal; }
-    }
+    html.a11y-contrast .a11y-opt[aria-pressed="true"] { background: #ffeb3b !important; color: #000 !important; }
+    html.a11y-contrast img { filter: grayscale(1) contrast(1.2); }
+    html.a11y-contrast :focus-visible { outline-color: #ffeb3b !important; }
   </style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="https://flow-nexo.vercel.app/"><img src="img/nexo-logo.svg" alt="" width="34" height="34">Nexo</a>
+    <span class="mono">FINAL PROJECT · CASE FILE</span>
+  </div>
+</div>
+
 <header class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div>
-      <p class="eyebrow">פורטפוליו · פרויקט הגמר בקורס אוטומציה עסקית ו-AI</p>
-      <h1 class="brand"><img src="img/nexo-logo.svg" alt="" width="64" height="64"><span>Nexo</span></h1>
-      <p class="tagline">החנות שולחת הזמנה בוואטסאפ, Nexo מכינה טיוטה מתומחרת עם בדיקת מלאי ואשראי, והמנהל מאשר בלחיצה.</p>
-      <ul class="chips">
-        <li>[השם שלך]</li>
-        <li>אוקטובר עד דצמבר 2026</li>
-        <li>נבנתה עבור א.א.מ אטלאס, יצרנית קואלה</li>
-      </ul>
+      <p class="kicker">תיק פרויקט הגמר · אוטומציה עסקית ו-AI</p>
+      <h1>הודעה אחת בוואטסאפ.<br><em>כל מה שבניתי</em> כדי שתהפוך להזמנה.</h1>
+      <p class="sub">Nexo קוראת הזמנה שנכתבה בשפה של חנות, מתמחרת אותה, בודקת מלאי ואשראי, ומשאירה למנהל רק את ההחלטה.</p>
+      <dl class="meta">
+        <div><dt>מאת</dt><dd>מחמוד היבי</dd></div>
+        <div><dt>מתי</dt><dd>אוקטובר עד דצמבר 2026</dd></div>
+        <div><dt>עבור</dt><dd>א.א.מ אטלאס · קואלה</dd></div>
+      </dl>
     </div>
-    <div>
-      <div class="flowcard">
-        <h2>המוצר: המערכת</h2>
-        <ol aria-label="איך המערכת עובדת">
-          <li><b>הזמנה נקלטת</b><small>הודעה מוואטסאפ מודבקת או נשלחת, ו-AI מחלץ לקוח, מוצר וכמות</small></li>
-          <li><b>המחיר והבדיקות מחושבים</b><small>מדרגת מחיר, מלאי זמין, יתרת אשראי וחוב פתוח</small></li>
-          <li><b>המנהל מחליט</b><small>אישור, אישור חלקי או דחייה, עם סיבה, משתמש ושעה</small></li>
-          <li><b>המחסן והגבייה ממשיכים</b><small>ליקוט, תנועת מלאי, תאריך פירעון ותחזית ייצור</small></li>
-        </ol>
+
+    <div class="convert" aria-label="המחשה: הודעה מחנות הופכת לטיוטת הזמנה">
+      <div class="bubble">אחי תביא 40 פרש ו24 מבשם רצפות ספא<small>08:52</small></div>
+      <div class="arrow-down">Nexo · AI extraction</div>
+      <div class="ticket">
+        <div class="row"><span class="mono">ORDER #10482</span><span class="mono">DRAFT</span></div>
+        <div class="row"><span>KOALA FRESH נוזל כביסה</span><b>× 40</b></div>
+        <div class="row"><span>מבשם רצפות SPA</span><b>× 24</b></div>
+        <div class="row"><span>מחיר · מלאי · אשראי</span><b>נבדקו</b></div>
+        <span class="stamp">ממתין למנהל</span>
       </div>
-      <div class="flowcard">
-        <h2>דף הנחיתה: ליצרנים ומפיצים</h2>
-        <ol aria-label="איך דף הנחיתה עובד">
-          <li><b>יצרן או מפיץ משאיר פרטים</b><small>שם, טלפון, מייל וחברה, עם בדיקת תקינות בטופס</small></li>
-          <li><b>Make מקבל ושומר</b><small>דרך Webhook (כתובת שמקבלת נתונים) ורושם את הליד ב-Airtable</small></li>
-          <li><b>רכיב השיחה עונה</b><small>Nexo Assistant ב-Botpress מסביר ומפנה לטופס</small></li>
-        </ol>
-      </div>
+      <p style="margin-top:26px;text-align:center;font-size:.85rem;color:var(--mute)">המחשה. החנות וההודעה לדוגמה.</p>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="chapter" aria-labelledby="h-problem">
+  <section class="ba" aria-labelledby="h-ba">
     <div class="wrap">
-      <p class="num">01</p>
-      <h2 id="h-problem">הבעיה</h2>
-      <p class="lead">כל הזמנה באטלאס מגיעה בוואטסאפ או בטלפון, ומישהו צריך להקליד אותה מחדש.</p>
-      <div class="prose">
-        <p>אטלאס מוכרת את מוצרי קואלה לחנויות ניקיון, מרקטים וסיטונאים, עם איש מכירות אחד. איש המכירות בודק מחיר ומלאי מול המחסן, המנהל מאשר בעל פה, והמלאי לא מנוהל במערכת. ליקוט, יציאה ומסירה לא מתועדים, ומעקב הגבייה נשאר אצל הסוכן.</p>
-        <p>התוצאה: הזנה כפולה, אישורים שאי אפשר לשחזר, וקושי לדעת מה באמת יצא מהמחסן ומי שילם.</p>
+      <p class="kicker">למה זה היה צריך להיבנות</p>
+      <h2 class="big" id="h-ba">לפני Nexo, ואחרי</h2>
+      <p class="intro">אטלאס מוכרת את מוצרי קואלה לחנויות ניקיון, מרקטים וסיטונאים, עם איש מכירות אחד. כל ההזמנות הגיעו בוואטסאפ ובטלפון.</p>
+      <div class="ba-grid">
+        <div class="ba-col before">
+          <h3>לפני</h3>
+          <ul>
+            <li>כל הזמנה מוקלדת מחדש מתוך הודעה או שיחה</li>
+            <li>מחיר ומלאי נבדקים ידנית מול המחסן</li>
+            <li>המנהל מאשר בעל פה, בלי תיעוד</li>
+            <li>ליקוט, יציאה ומסירה לא נרשמים</li>
+            <li>מעקב הגבייה נשאר בראש של הסוכן</li>
+          </ul>
+        </div>
+        <div class="ba-col after">
+          <h3>אחרי</h3>
+          <ul>
+            <li>AI מחלץ לקוח, מוצר וכמות ומכין טיוטה</li>
+            <li>מדרגת מחיר, מלאי ואשראי מחושבים לבד</li>
+            <li>אישור, אישור חלקי או דחייה, עם סיבה ושעה</li>
+            <li>תנועת מלאי נרשמת רק אחרי ליקוט בפועל</li>
+            <li>תאריך פירעון והתראות גבייה לכל הזמנה</li>
+          </ul>
+        </div>
       </div>
+      <p class="principle">העיקרון שהחזקתי בו לאורך כל הבנייה: <b>אוטומציה מחשבת, AI מבין טקסט חופשי, ואדם מחליט</b> על אשראי, אישור הזמנה וייצור.</p>
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="h-solution">
+  <section aria-labelledby="h-route">
     <div class="wrap">
-      <p class="num">02</p>
-      <h2 id="h-solution">הפתרון</h2>
-      <p class="lead">מערכת אחת שמלווה את ההזמנה מההודעה בוואטסאפ ועד שהכסף נכנס, ומתעדת כל שלב עם סטטוס, משתמש ושעה.</p>
-      <div class="prose">
-        <p>העיקרון שהנחה את הבנייה: אוטומציה מבצעת חישובים וכללים ברורים, AI עוזר להבין הודעות חופשיות ולהסביר המלצות, והחלטות על אשראי, אישור הזמנה וייצור נשארות בידי אדם. תנועת מלאי לא נרשמת רק כי הזמנה אושרה: צריך אישור של הפעולה הפיזית.</p>
-        <p>לצד המערכת נבנה דף נחיתה שפונה ללקוחות הפוטנציאליים, יצרנים ומפיצים שעובדים מול חנויות. בדף יש טופס השארת פרטים, רכיב שיחה, סרטון תדמית והדגמה אינטראקטיבית של הזמנה אחת לאורך כל השלבים.</p>
-      </div>
+      <p class="kicker">המוצר</p>
+      <h2 class="big" id="h-route">המסלול של הזמנה #10482</h2>
+      <p class="intro">חמש תחנות, מההודעה ועד שהכסף נכנס. בכל תחנה: מה קורה בה, מה בניתי שם, ובאילו כלים. המסגרות המקווקוות מחכות לצילומי המסך מהמערכת.</p>
+
+      <ol class="route">
+        <li class="stop">
+          <span class="dot" aria-hidden="true">01</span>
+          <div class="stop-card">
+            <div>
+              <span class="mono">08:52 · INTAKE</span>
+              <h3>ההודעה נקלטת</h3>
+              <p>מדביקים את ההודעה, או ש-Make שולח אותה לנקודת הקליטה של המערכת. ה-AI מזהה "פרש" ו"ספא" ומחזיר רמת ביטחון לכל שדה.</p>
+              <p class="built"><b>מה בניתי:</b> טופס טיוטה, חילוץ AI מהודעה בעברית, ושורות עם ביטחון נמוך שמחכות לאישור לפני שליחה.</p>
+              <ul class="chips"><li>Lovable</li><li>AI</li><li>Make</li></ul>
+            </div>
+            <div class="slot">צילום מסך: מסך הטיוטה וחילוץ ה-AI</div>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="dot" aria-hidden="true">02</span>
+          <div class="stop-card">
+            <div>
+              <span class="mono">08:53 · CHECKS</span>
+              <h3>מחיר, מלאי ואשראי</h3>
+              <p>המחיר נקבע לפי מדרגות לפי סכום ההזמנה. לצד כל שורה מוצג המלאי הזמין, ולצד הלקוח היתרה הפתוחה והחוב שבאיחור.</p>
+              <p class="built"><b>מה בניתי:</b> מחירונים עם מדרגות, פאנל בדיקת אשראי, ומסגרת אשראי שרק המנכ"ל יכול לשנות.</p>
+              <ul class="chips"><li>Lovable</li><li>Supabase</li></ul>
+            </div>
+            <div class="slot">צילום מסך: פאנל הבדיקות</div>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="dot" aria-hidden="true">03</span>
+          <div class="stop-card">
+            <div>
+              <span class="mono">09:10 · APPROVAL</span>
+              <h3>המנהל מחליט</h3>
+              <p>אישור מלא, אישור חלקי או דחייה, תמיד עם סיבה. כל החלטה נרשמת עם המשתמש והשעה, ואיש המכירות מקבל התראה.</p>
+              <p class="built"><b>מה בניתי:</b> מסך ההחלטה, שמירת מלאי לפריטים שאושרו, ושחרור אוטומטי של מה שלא אושר.</p>
+              <ul class="chips"><li>Lovable</li><li>Supabase</li></ul>
+            </div>
+            <div class="slot">צילום מסך: מסך האישור</div>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="dot" aria-hidden="true">04</span>
+          <div class="stop-card">
+            <div>
+              <span class="mono">11:30 · WAREHOUSE</span>
+              <h3>ליקוט ומלאי</h3>
+              <p>המחסן מאשר מה נאסף בפועל. רק אז נרשמת תנועת מלאי, כך שהמלאי במערכת הוא מה שבאמת נמצא על המדף.</p>
+              <p class="built"><b>מה בניתי:</b> משימת ליקוט, אישור כמויות, היסטוריית תנועות ומלאי זמין מול מלאי שמור.</p>
+              <ul class="chips"><li>Lovable</li><li>Supabase</li></ul>
+            </div>
+            <div class="slot">צילום מסך: הליקוט ותנועות המלאי</div>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="dot" aria-hidden="true">05</span>
+          <div class="stop-card">
+            <div>
+              <span class="mono">+60 DAYS · COLLECTION</span>
+              <h3>גבייה, ואז ייצור</h3>
+              <p>תאריך הפירעון מחושב מתנאי התשלום של הלקוח. ההזמנות שנצברו מזינות תחזית ייצור לכל ניחוח, והמנהל מאשר הוראת ייצור.</p>
+              <p class="built"><b>מה בניתי:</b> תשלומים חלקיים, רישום צ'קים, התראות לפני מועד התשלום, ותחזית לפי נוסחה קבועה שה-AI רק מסביר.</p>
+              <ul class="chips"><li>Lovable</li><li>Supabase</li><li>AI</li></ul>
+            </div>
+            <div class="slot">צילום מסך: הגבייה או תחזית הייצור</div>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="h-arch">
+  <section style="background:var(--sheet);border-block:1px solid var(--rule)" aria-labelledby="h-around">
     <div class="wrap">
-      <p class="num">03</p>
-      <h2 id="h-arch">הארכיטקטורה</h2>
-      <p>את הכלים בחרתי לפי השכבה שכל אחד משרת:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">שכבה</th><th scope="col">כלים</th><th scope="col">מה הם עושים</th></tr></thead>
-          <tbody>
-            <tr><td>תכנון</td><td>Claude, מסמך אפיון</td><td>אפיון בשמונה פרקים: מצב קיים, תכולה, זרימה, מערכות, עלויות, שלבים וסיכונים.</td></tr>
-            <tr><td>ממשק</td><td>Lovable, Vercel</td><td>המערכת נבנתה ב-Lovable: מסכי מכירות, מנהל, מחסן, גבייה וייצור. דף הנחיתה מתארח ב-Vercel.</td></tr>
-            <tr><td>נתונים</td><td>Supabase, Airtable</td><td>Supabase מאחורי המערכת: הזמנות, פריטים, תנועות מלאי, אישורים ויומן שינויים. Airtable לרשימת הלידים מהדף.</td></tr>
-            <tr><td>AI</td><td>מודל שפה בתוך המערכת</td><td>חילוץ לקוח, מוצר וכמות מהודעה בעברית, עם רמת ביטחון לכל שדה, והסבר להמלצת הייצור.</td></tr>
-            <tr><td>אוטומציה</td><td>Make</td><td>מקבל את הטופס מדף הנחיתה ורושם ליד. נקודת קליטה (API) במערכת מוכנה לקבל הזמנות מ-Make.</td></tr>
-            <tr><td>שיחה</td><td>Botpress</td><td>Nexo Assistant, רכיב שיחה בדף שמסביר את המערכת ומוביל להשארת פרטים.</td></tr>
-            <tr><td>תוכן</td><td>HyperFrames, מצגת PowerPoint</td><td>סמל, תמונת שיתוף, סרטון תדמית של חצי דקה עם קריינות וכתוביות, ומצגת שיווקית.</td></tr>
-            <tr><td>חיבורים</td><td>SUMIT, WhatsApp Business <span class="tag">בהמשך</span></td><td>סנכרון חובות וחשבוניות, וקליטת הודעות ישירות מוואטסאפ. דורשים גישה לחשבונות של אטלאס.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      <p class="kicker">מסביב למוצר</p>
+      <h2 class="big" id="h-around">מה עוד בניתי בדרך</h2>
+      <p class="intro">מהאפיון הראשון ועד הדף שמוכר את המערכת ליצרנים ומפיצים אחרים.</p>
 
-  <section class="chapter" aria-labelledby="h-built">
-    <div class="wrap">
-      <p class="num">04</p>
-      <h2 id="h-built">מה בניתי</h2>
-      <p>תוצר אחד מכל תחנה בדרך. במסגרות המקווקוות נכנסים צילומי המסך מהמערכת.</p>
-
-      <div class="grid">
-        <article class="card">
-          <div class="shot empty">צילום מסך: מסמך האפיון</div>
-          <div class="body">
-            <h3>מסמך האפיון</h3>
-            <p>מצב קיים שאומת בשיחות עם אטלאס, תכולת המערכת, זרימת התהליך, הצעת מערכות, אומדן עלות חודשי, שלבי יישום וסיכונים.</p>
-            <span class="where">תכנון</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot empty">צילום מסך: ספריית ההנחיות</div>
-          <div class="body">
-            <h3>ספריית ההנחיות</h3>
-            <p>תשע הנחיות מותאמות לאטלאס, שכל אחת נשענת על התוצר של הקודמת. ההנחיות עצמן מופיעות מתחת.</p>
-            <span class="where">שיעור 7</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot empty">צילום מסך: קליטת הזמנה וחילוץ AI</div>
-          <div class="body">
-            <h3>קליטת הזמנה וחילוץ AI</h3>
-            <p>מדביקים הודעה כמו "תביא 40 פרש ו-24 ספא", והמערכת יוצרת טיוטה. שורה עם ביטחון נמוך מחכה לאישור לפני שליחה.</p>
-            <span class="where">המערכת</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot empty">צילום מסך: אישור מנהל</div>
-          <div class="body">
-            <h3>אישור מנהל ובדיקת אשראי</h3>
-            <p>מלאי לכל שורה, יתרה פתוחה וחוב באיחור לפני ההחלטה. אישור, אישור חלקי או דחייה עם סיבה, והתראה לאיש המכירות.</p>
-            <span class="where">המערכת</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot empty">צילום מסך: גבייה וצ'קים</div>
-          <div class="body">
-            <h3>גבייה וצ'קים</h3>
-            <p>תאריך פירעון לפי תנאי התשלום של הלקוח, תשלומים חלקיים, רישום צ'קים, והתראות שבוע לפני מועד התשלום, ביום עצמו ובאיחור.</p>
-            <span class="where">המערכת</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot empty">צילום מסך: תחזית ייצור</div>
-          <div class="body">
-            <h3>תחזית והוראות ייצור</h3>
-            <p>ביקוש לכל פריט על פני 4, 8 ו-12 שבועות מול מלאי והזמנות פתוחות. ההצעה מחושבת בנוסחה קבועה, וה-AI רק מסביר אותה. המנהל מאשר.</p>
-            <span class="where">המערכת</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot"><img src="img/og-image.png" alt="תמונת השיתוף של דף הנחיתה: הסמל של Nexo והכותרת על רקע ירוק-כהה"></div>
-          <div class="body">
-            <h3>דף הנחיתה</h3>
-            <p>דף ליצרנים ומפיצים, באוויר, עם הדגמה של הזמנה #10482 לאורך כל השלבים, מפת נקודות המכירה של קואלה וטופס השארת פרטים.</p>
-            <span class="where">דף הנחיתה</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot empty">צילום מסך: רכיב השיחה בדף</div>
-          <div class="body">
-            <h3>רכיב השיחה</h3>
-            <p>Nexo Assistant ב-Botpress, עם השם והסמל של Nexo. נבנה מחדש אחרי בדיקה שגילתה שהבוט הקודם לא הכיר את המוצר (ראו בתקלות).</p>
-            <span class="where">שיחה</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="shot"><video controls preload="none" poster="media/nexo-promo-poster.jpg">
+      <div class="bento">
+        <article class="tile video w4">
+          <video controls preload="none" poster="media/nexo-promo-poster.jpg">
             <source src="media/nexo-promo.mp4" type="video/mp4">
             <track kind="captions" srclang="he" label="עברית" src="media/nexo-promo.he.vtt" default>
-          </video></div>
+          </video>
           <div class="body">
-            <h3>הזהות והסרטון</h3>
-            <p>שם, סמל, תמונת שיתוף, וסרטון תדמית של חצי דקה עם קריינות וכתוביות בעברית, שנבנה בקוד ב-HyperFrames.</p>
-            <span class="where">תוכן</span>
+            <span class="mono">VIDEO · 0:30</span>
+            <h3>סרטון התדמית</h3>
+            <p>חצי דקה עם קריינות בעברית ב-ElevenLabs וכתוביות, שנבנתה בקוד ב-HyperFrames.</p>
+            <details class="script">
+              <summary>התמליל</summary>
+              <p>עוד הודעה בוואטסאפ, עוד הזמנה שמישהו צריך להקליד מחדש. בודקים מחיר ביד, מתקשרים למחסן לבדוק מלאי, והאישור בעל פה. ובסוף קשה לדעת מי שילם ומה באמת יצא.</p>
+              <p>בשביל זה נבנתה Nexo. Nexo קוראת את ההודעה ומכינה טיוטת הזמנה, גם כשכתוב ״פרש״ ו״ספא״. מחיר, מלאי ואשראי נבדקים לבד. המנהל מאשר בלחיצה, והמערכת זוכרת כל שלב, מההודעה ועד שהכסף נכנס. Nexo. דברו איתנו.</p>
+            </details>
           </div>
         </article>
 
-        <article class="card">
-          <div class="shot empty">צילום מסך: התרחיש ב-Make</div>
+        <article class="tile w2">
+          <div class="slot">צילום מסך: מסמך האפיון</div>
           <div class="body">
-            <h3>תרחיש הלידים ב-Make</h3>
-            <p>Webhook שמקבל את הטופס מהדף ורושם את הליד בטבלת Airtable. שדה מלכודת נסתר מסנן שליחות של בוטים.</p>
-            <span class="where">אוטומציה</span>
+            <span class="mono">SPEC</span>
+            <h3>מסמך האפיון</h3>
+            <p>מצב קיים שאומת בשיחות עם אטלאס, תכולה, זרימה, מערכות, אומדן עלות, שלבים וסיכונים.</p>
           </div>
         </article>
 
-        <article class="card">
-          <div class="shot empty">צילום מסך: שקף מהמצגת</div>
+        <article class="tile w3">
+          <img class="shot" src="img/og-image.png" alt="תמונת השיתוף של דף הנחיתה: הסמל של Nexo והכותרת על רקע ירוק-כהה" width="1200" height="630">
           <div class="body">
+            <span class="mono">LANDING PAGE</span>
+            <h3>דף הנחיתה</h3>
+            <p>דף ליצרנים ומפיצים, באוויר, עם הדגמה אינטראקטיבית של הזמנה, מפת נקודות המכירה של קואלה וטופס השארת פרטים.</p>
+          </div>
+        </article>
+
+        <article class="tile w3">
+          <div class="slot">צילום מסך: רכיב השיחה פתוח בדף</div>
+          <div class="body">
+            <span class="mono">CHAT · BOTPRESS</span>
+            <h3>Nexo Assistant</h3>
+            <p>רכיב שיחה בשם ובסמל של Nexo, שמסביר את המערכת ומפנה לטופס. נבנה מחדש אחרי שהבוט הקודם נכשל בבדיקה.</p>
+          </div>
+        </article>
+
+        <article class="tile w3">
+          <div class="slot">צילום מסך: התרחיש ב-Make</div>
+          <div class="body">
+            <span class="mono">AUTOMATION · MAKE</span>
+            <h3>תרחיש הלידים</h3>
+            <p>Webhook (כתובת שמקבלת נתונים) שקולט את הטופס מהדף ורושם את הליד ב-Airtable. שדה נסתר מסנן שליחות של בוטים.</p>
+          </div>
+        </article>
+
+        <article class="tile w3">
+          <div class="slot">צילום מסך: שקף מהמצגת</div>
+          <div class="body">
+            <span class="mono">DECK · GAMMA</span>
             <h3>המצגת השיווקית</h3>
-            <p>מצגת לפגישה עם לקוח פוטנציאלי, שנבנתה מתוך מסמך האפיון, טבלת הכלים והמייל, בלי מספרים שלא מופיעים במסמך.</p>
-            <span class="where">שיעור 7</span>
+            <p>מצגת ב-Gamma לפגישה עם לקוח פוטנציאלי, שנבנתה מהאפיון, מטבלת הכלים ומהמייל, בלי אף מספר שלא מופיע במסמך.</p>
           </div>
         </article>
       </div>
-
-      <details class="prompt" style="margin-top:22px">
-        <summary><span>תמליל סרטון התדמית<small>הטקסט שנקרא בסרטון</small></span></summary>
-        <div class="in">
-          <p>עוד הודעה בוואטסאפ, עוד הזמנה שמישהו צריך להקליד מחדש. בודקים מחיר ביד, מתקשרים למחסן לבדוק מלאי, והאישור בעל פה. ובסוף קשה לדעת מי שילם ומה באמת יצא.</p>
-          <p>בשביל זה נבנתה Nexo. Nexo קוראת את ההודעה ומכינה טיוטת הזמנה, גם כשכתוב ״פרש״ ו״ספא״. מחיר, מלאי ואשראי נבדקים לבד. המנהל מאשר בלחיצה, והמערכת זוכרת כל שלב, מההודעה ועד שהכסף נכנס.</p>
-          <p>Nexo. דברו איתנו.</p>
-        </div>
-      </details>
-
-      <h3 style="margin-top:36px">ספריית ההנחיות</h3>
-      <p>תשע ההנחיות, ברצף שבו השתמשתי בהן. לכל אחת: למה נועדה, ומה תוקן בדרך.</p>
-
-      <details class="prompt"><summary><span>1. סיכום מסמך אפיון בשלוש שורות<small>בדיקה מהירה שהמסמך ברור: אם אי אפשר לסכם אותו, הוא לא ברור מספיק.</small></span></summary>
-        <div class="in"><p><b>מה למדתי:</b> במסמך יש כמה מדדים. אם המודל בוחר מדד אחר בכל הרצה, צריך לסמן במסמך מדד ראשי אחד.</p></div></details>
-      <details class="prompt"><summary><span>2. תיקון שגיאות וניסוח במסמך<small>ניקוי המסמך לפני שבונים עליו תוצרים נוספים.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בלי "אל תשנה את התוכן" המודל הוסיף סעיפים שלא ביקשתי. הוספתי גם "אל תשנה מחירים, שמות כלים או מספרים", כי המסמך מלא בטווחי עלות.</p></div></details>
-      <details class="prompt"><summary><span>3. ניתוח תהליך בשלבים<small>איתור נקודת הכשל והחוסרים במסמך, לפני שממשיכים לבנות.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בלי המילים "ורק אז" המודל קפץ ישר למסקנה בלי לנתח.</p></div></details>
-      <details class="prompt"><summary><span>4. רשימת מה יכול להשתבש<small>מילוי סעיף הסיכונים במסמך, בפורמט קבוע.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בלי דוגמאות התקבלו פסקאות. שתי שורות דוגמה בפורמט המדויק קיבעו את הפורמט.</p></div></details>
-      <details class="prompt"><summary><span>5. הצעת שיפור מנקודת מבט של מומחה<small>לקבל זווית מקצועית על התהליך, ולא רק תיאור שלו.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בלי הגדרת תפקיד ההצעות היו כלליות. עם "אתה מומחה ל..." הן נעשו ספציפיות.</p></div></details>
-      <details class="prompt"><summary><span>6. שיפור הצעה בשלושה סבבים<small>ליטוש תוצר קיים, הודעה נפרדת לכל סבב, בלי לשכתב מאפס.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בקיצור האחרון אחד הסעיפים נמחק, ולכן נוספה ההוראה "בלי לאבד את...".</p></div></details>
-      <details class="prompt"><summary><span>7. המלצת כלים לפי מסמך אפיון<small>כלי לכל שלב בתהליך, מתוך רשימה סגורה ובעדיפות לחינמי.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בלי "מתוך הרשימה הבאה בלבד" הוצעו כלים שלא נלמדו בקורס. הוספתי גם "השתמש רק בעלויות שמופיעות במסמך".</p></div></details>
-      <details class="prompt"><summary><span>8. מייל ללקוח פוטנציאלי לפי מסמך אפיון<small>הצגת הפרויקט למי שעשוי לרצות אותו, אחרי שנבחרו הכלים.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בגרסה הראשונה המייל הבטיח חיסכון שלא הופיע במסמך. נוספה בדיקה: "הסר כל מספר שלא מופיע במסמך".</p></div></details>
-      <details class="prompt"><summary><span>9. מצגת שיווקית לפי תיק הפרויקט<small>הפיכת החומר לפורמט שאפשר להציג בפגישה.</small></span></summary>
-        <div class="in"><p><b>מה תוקן בדרך:</b> בלי הוראה על כיוון מימין לשמאל, העברית יצאה הפוכה בחלק מהשקפים.</p></div></details>
-
-      <p class="note">כלל האצבע שעלה מכל התיקונים: כל הנחיה מגדירה מה לקרוא, מה לעשות, מה אסור, ובאיזה פורמט להחזיר.</p>
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="h-bugs">
+  <section aria-labelledby="h-map">
     <div class="wrap">
-      <p class="num">05</p>
-      <h2 id="h-bugs">תקלות שלמדתי מהן</h2>
-      <div class="cols2">
-        <div class="box">
+      <p class="kicker">הארכיטקטורה</p>
+      <h2 class="big" id="h-map">המפה</h2>
+      <p class="intro">איך הנתונים זזים בין הכלים. כל כלי נבחר לפי התפקיד שלו בשרשרת.</p>
+
+      <div class="map">
+        <p class="lane-label">ORDER FLOW · זרימת ההזמנה</p>
+        <div class="lane">
+          <div class="node later"><b>WhatsApp Business</b><span>הודעות נכנסות מחנויות</span></div>
+          <div class="link" aria-hidden="true">←</div>
+          <div class="node"><b>Make</b><span>מעביר את ההודעה לנקודת הקליטה</span></div>
+          <div class="link" aria-hidden="true">←</div>
+          <div class="node core"><b>Nexo</b><span>Lovable לממשק, Supabase לנתונים, AI לחילוץ ולהסבר</span></div>
+          <div class="link" aria-hidden="true">←</div>
+          <div class="node later"><b>SUMIT</b><span>חובות וחשבוניות</span></div>
+        </div>
+        <p class="lane-label lane-gap">LEADS FLOW · זרימת הלידים מהדף</p>
+        <div class="lane">
+          <div class="node"><b>דף נחיתה</b><span>מתארח ב-Vercel</span></div>
+          <div class="link" aria-hidden="true">←</div>
+          <div class="node"><b>Make</b><span>Webhook לטופס</span></div>
+          <div class="link" aria-hidden="true">←</div>
+          <div class="node"><b>Airtable</b><span>רשימת הלידים</span></div>
+          <div class="link" aria-hidden="true">·</div>
+          <div class="node"><b>Botpress</b><span>רכיב השיחה בדף</span></div>
+        </div>
+        <div class="legend">
+          <span><i class="c"></i>הליבה</span>
+          <span><i></i>פועל</span>
+          <span><i class="l"></i>בהמשך: דורש גישה לחשבונות של אטלאס</span>
+        </div>
+      </div>
+      <p style="margin-top:16px;color:var(--mute);font-size:.95rem">כלי עבודה בדרך: Claude לאפיון ולספריית ההנחיות, HyperFrames לסרטון, ElevenLabs לקריינות, Gamma למצגת.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--sheet);border-block:1px solid var(--rule)" aria-labelledby="h-chain">
+    <div class="wrap">
+      <p class="kicker">ספריית ההנחיות</p>
+      <h2 class="big" id="h-chain">תשע הנחיות, שרשרת אחת</h2>
+      <p class="intro">כל הנחיה נשענת על התוצר של הקודמת. מתחת לכל אחת: מה השתבש בגרסה הקודמת, ומה תיקן את זה.</p>
+      <ol class="chain">
+        <li><h3>סיכום האפיון בשלוש שורות</h3><p>בדיקה שהמסמך ברור.</p><p class="fix">כשהמודל בחר מדד אחר בכל הרצה, הבנתי שצריך לסמן במסמך מדד ראשי אחד.</p></li>
+        <li><h3>תיקון שגיאות וניסוח</h3><p>מסמך נקי לפני שבונים עליו.</p><p class="fix">"אל תשנה את התוכן" עצר הוספת סעיפים, ו"אל תשנה מחירים או מספרים" שמר על טווחי העלות.</p></li>
+        <li><h3>ניתוח תהליך בשלבים</h3><p>איפה התהליך יישבר.</p><p class="fix">בלי "ורק אז" המודל קפץ ישר למסקנה.</p></li>
+        <li><h3>מה יכול להשתבש</h3><p>מקרי קצה בפורמט קבוע.</p><p class="fix">שתי שורות דוגמה הפכו פסקאות לרשימה.</p></li>
+        <li><h3>הצעת שיפור של מומחה</h3><p>זווית מקצועית על התהליך.</p><p class="fix">הגדרת תפקיד הפכה הצעות כלליות לספציפיות.</p></li>
+        <li><h3>ליטוש בשלושה סבבים</h3><p>הודעה נפרדת לכל סבב.</p><p class="fix">"בלי לאבד את..." עצר מחיקת סעיפים בקיצור.</p></li>
+        <li><h3>המלצת כלים</h3><p>כלי לכל שלב, בעדיפות לחינמי.</p><p class="fix">"מתוך הרשימה הבאה בלבד" עצר הצעות של כלים שלא נלמדו.</p></li>
+        <li><h3>מייל ללקוח פוטנציאלי</h3><p>הצגת הפרויקט.</p><p class="fix">המייל הבטיח חיסכון שלא במסמך, עד שנוסף "הסר כל מספר שלא מופיע במסמך".</p></li>
+        <li><h3>מצגת שיווקית</h3><p>פורמט לפגישה.</p><p class="fix">בלי הוראה על כיוון מימין לשמאל, העברית יצאה הפוכה בשקפים.</p></li>
+      </ol>
+      <p class="rule-of-thumb">כל הנחיה אומרת מה לקרוא, מה לעשות, מה אסור, ובאיזה פורמט להחזיר.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-inc">
+    <div class="wrap">
+      <p class="kicker">מה השתבש</p>
+      <h2 class="big" id="h-inc">יומן תקלות</h2>
+      <p class="intro">שתי תקלות אמיתיות שמצאתי כשבדקתי את הדף כמו גולש.</p>
+      <div class="incidents">
+        <article class="incident">
+          <header><span class="mono">INCIDENT 01 · BOTPRESS</span><span class="status">טופל</span></header>
           <h3>הבוט חשב שהוא בדף אחר</h3>
-          <p>רכיב השיחה בדף של Nexo היה מחובר לבוט התמיכה של מוצרי קואלה, שהידע היחיד שלו היה אתר החנות. כששאלתי כגולש "מה זה Nexo?", הוא ענה שלא מצא מידע על Nexo.</p>
-          <p class="lesson">הלקח: בודקים רכיב AI כמו שגולש אמיתי ישתמש בו, בדף שבו הוא יושב. בוט שעובד במקום אחד לא בהכרח מתאים לדף אחר.</p>
-        </div>
-        <div class="box">
-          <h3>ליד חם שחיכה לנציג שלא קיים</h3>
-          <p>שאלה על מחיר הפעילה בבוט העברה לנציג אנושי. אף אחד לא קיבל את ההעברות, ושיחה אחת חיכתה מסוף אוקטובר ועד אמצע דצמבר בסטטוס "ממתין לנציג". הבוט גם לא לקח שם וטלפון ולא הפנה לטופס.</p>
-          <p class="lesson">הלקח: לכל מסלול שמעביר לאדם צריך שיהיה מישהו בצד השני. אם אין, הבוט מפנה לטופס או לטלפון שבדף.</p>
-        </div>
+          <dl>
+            <dt>מה קרה</dt>
+            <dd>רכיב השיחה היה מחובר לבוט התמיכה של מוצרי קואלה, שהכיר רק את אתר החנות. כששאלתי "מה זה Nexo?", הוא ענה שלא מצא מידע.</dd>
+            <dt>הלקח</dt>
+            <dd class="lesson">בודקים רכיב AI בדף שבו הוא יושב, עם השאלות שגולש אמיתי ישאל.</dd>
+          </dl>
+        </article>
+        <article class="incident">
+          <header><span class="mono">INCIDENT 02 · HANDOFF</span><span class="status">טופל</span></header>
+          <h3>ליד שחיכה לנציג שלא קיים</h3>
+          <dl>
+            <dt>מה קרה</dt>
+            <dd>שאלה על מחיר הפעילה העברה לנציג אנושי, ואף אחד לא קיבל אותה. שיחה אחת חיכתה מסוף אוקטובר ועד אמצע דצמבר, בלי ששם או טלפון נאספו.</dd>
+            <dt>הלקח</dt>
+            <dd class="lesson">לכל מסלול שמעביר לאדם צריך שיהיה מישהו בצד השני. אם אין, מפנים לטופס או לטלפון.</dd>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="h-resp">
+  <section style="background:var(--sheet);border-block:1px solid var(--rule)" aria-labelledby="h-resp">
     <div class="wrap">
-      <p class="num">06</p>
-      <h2 id="h-resp">אחריות</h2>
-      <div class="cols3">
-        <div class="box">
+      <p class="kicker">אחריות</p>
+      <h2 class="big" id="h-resp">שלוש התחייבויות</h2>
+      <div class="stamps" style="margin-top:28px">
+        <div class="seal">
+          <div class="ring" aria-hidden="true">נגיש</div>
           <h3>נגישות</h3>
-          <p>לדף הנחיתה יש תפריט נגישות שנבנה בתוך האתר, ניווט מלא במקלדת, כתוביות לסרטון והצהרת נגישות לפי ת"י 5568.</p>
-          <p><a href="accessibility.html">להצהרת הנגישות</a></p>
+          <p>תפריט נגישות שנבנה בתוך האתר, ניווט מלא במקלדת, כתוביות לסרטון, ו<a href="accessibility.html">הצהרת נגישות</a> לפי ת"י 5568.</p>
         </div>
-        <div class="box">
+        <div class="seal">
+          <div class="ring" aria-hidden="true">פרטי</div>
           <h3>פרטיות</h3>
-          <p>הטופס אוסף רק את מה שצריך כדי לחזור לפונה: שם, טלפון, מייל וחברה. השיחה וההזמנה בהדגמה הן לדוגמה, ובצילומי המסך הפרטים מטושטשים.</p>
+          <p>הטופס אוסף רק שם, טלפון, מייל וחברה. ההודעה וההזמנה בהדגמה הן לדוגמה, ובצילומי המסך הפרטים מטושטשים.</p>
         </div>
-        <div class="box">
-          <h3>שקיפות והחלטה אנושית</h3>
-          <p>ה-AI מציג רמת ביטחון לכל שדה שחילץ, וכל חילוץ נשמר ביומן. אשראי, אישור הזמנה וייצור נשארים בידי אדם, וה-AI רק מסביר את המלצת הייצור.</p>
+        <div class="seal">
+          <div class="ring" aria-hidden="true">שקוף</div>
+          <h3>שקיפות</h3>
+          <p>ה-AI מציג רמת ביטחון לכל שדה וכל חילוץ נשמר ביומן. החלטות על אשראי, אישור הזמנה וייצור נשארות בידי אדם.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="chapter" aria-labelledby="h-live">
+  <section class="end" aria-labelledby="h-end">
     <div class="wrap">
-      <p class="num">07</p>
-      <h2 id="h-live">לראות את זה באוויר</h2>
-      <div class="links">
-        <a class="btn" href="https://flow-nexo.vercel.app/">דף הנחיתה</a>
-        <a class="btn" href="media/nexo-promo.mp4">הסרטון</a>
-        <span class="btn off" aria-disabled="true">המערכת: [קישור]</span>
-        <span class="btn off" aria-disabled="true">המצגת: [קישור]</span>
-        <span class="btn off" aria-disabled="true">מסמך האפיון: [קישור]</span>
+      <h2 class="big" id="h-end">לראות את זה באוויר</h2>
+      <div class="stubs">
+        <a class="stub" href="https://flow-nexo.vercel.app/"><b>דף הנחיתה</b><small>flow-nexo.vercel.app</small></a>
+        <a class="stub" href="media/nexo-promo.mp4"><b>הסרטון</b><small>nexo-promo.mp4</small></a>
+        <span class="stub todo"><b>המערכת</b><small>[link]</small></span>
+        <span class="stub todo"><b>המצגת</b><small>[link]</small></span>
+        <span class="stub todo"><b>מסמך האפיון</b><small>[link]</small></span>
       </div>
-    </div>
-  </section>
-
-  <section class="chapter" aria-labelledby="h-change">
-    <div class="wrap">
-      <p class="num">08</p>
-      <h2 id="h-change">מה הייתי משנה</h2>
-      <p class="placeholder">[את הפסקה הזו כותבים בעצמך, בסוף הקורס: משפט או שניים על מה היית עושה אחרת.]</p>
+      <div class="reflect">
+        <h3>מה הייתי עושה אחרת</h3>
+        <p>[משפט או שניים שלך, בסוף הקורס.]</p>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Nexo היא פרויקט הגמר שלי בקורס אוטומציה עסקית ו-AI, שנבנה עבור א.א.מ אטלאס תעשייה ומסחר, יצרנית קואלה מכרמיאל.</div>
+  <div class="wrap">Nexo, פרויקט הגמר שלי בקורס אוטומציה עסקית ו-AI. נבנתה עבור א.א.מ אטלאס תעשייה ומסחר, יצרנית קואלה מכרמיאל.</div>
 </footer>
 </body>
 </html>
