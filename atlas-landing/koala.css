@@ -65,7 +65,7 @@ section { padding-block: 88px; }
 .brand { color: var(--ink); }
 .brand:hover { color: var(--ink); }
 .brand img { background: transparent; border-radius: 0; }
-.brand-sub { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); letter-spacing: 0; line-height: 1; }
+.brand-sub { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); letter-spacing: 0; line-height: 1; }
 .brand-name { display: block; line-height: 1.1; }
 .main-nav a { color: var(--ink); }
 .main-nav a:hover { color: var(--teal-2); }
@@ -504,3 +504,6 @@ html.a11y-contrast .k-hero, html.a11y-contrast .k-phone { background: #000 !impo
 .k-transcript { max-width: 1040px; margin-top: 18px; color: var(--muted); }
 .k-transcript summary { cursor: pointer; font-weight: 700; color: var(--teal); width: fit-content; }
 .k-transcript p { margin: 10px 0 0; max-width: 70ch; }
+
+/* Phone: comfortable tap targets */
+.k-links a, .f-contact a { display: inline-flex; align-items: center; min-height: 44px; }

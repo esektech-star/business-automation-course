@@ -807,3 +807,8 @@ html.a11y-contrast :focus-visible { outline-color: #ffeb3b !important; }
 .doc h1 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin: 0 0 8px; }
 .doc h2 { font-size: 1.35rem; margin: 36px 0 10px; }
 .doc .meta { color: var(--muted); margin: 0 0 24px; }
+
+/* Phone: leave room under the footer for the fixed accessibility and chat buttons */
+@media (max-width: 640px) {
+  .site-footer { padding-bottom: 96px; }
+}

@@ -96,7 +96,7 @@
 
     .convert { position: relative; max-width: 440px; justify-self: center; width: 100%; }
     .bubble { background: var(--chat); color: #0B3A3D; border-radius: 18px 18px 4px 18px; padding: 14px 18px 8px; width: fit-content; max-width: 92%; margin-inline-start: auto; font-weight: 500; font-size: 1.08rem; box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); }
-    .bubble small { display: block; text-align: left; font-family: var(--mono); font-size: .7rem; color: #4D6B5C; }
+    .bubble small { display: block; text-align: left; font-family: var(--mono); font-size: .78rem; color: #4D6B5C; }
     .beam { position: relative; height: 72px; display: grid; place-items: center; }
     .beam::before { content: ""; position: absolute; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--glow), rgba(159,220,140,.1)); transform-origin: top; }
     .beam span { position: relative; font-family: var(--mono); font-size: .75rem; color: var(--night); background: var(--glow); padding: 3px 12px; border-radius: 99px; direction: ltr; }
@@ -109,7 +109,7 @@
     .ticket .mono { color: #55696A; }
     .stamp { position: absolute; left: 16px; bottom: -18px; transform: rotate(-8deg); border: 3px solid #22704A; color: #22704A; font-weight: 800; padding: 2px 14px; border-radius: 8px; background: #FFFDF8; font-size: 1.05rem; }
     .demo-note { margin-top: 36px; text-align: center; font-size: .85rem; color: rgba(238,245,239,.62); }
-    .scroll-cue { position: absolute; bottom: 24px; inset-inline: 0; margin: auto; width: fit-content; font-family: var(--mono); font-size: .72rem; color: rgba(238,245,239,.55); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .scroll-cue { position: absolute; bottom: 24px; inset-inline: 0; margin: auto; width: fit-content; font-family: var(--mono); font-size: .78rem; color: rgba(238,245,239,.55); display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .scroll-cue i { width: 1px; height: 36px; background: linear-gradient(var(--glow), transparent); animation: cue 1.8s var(--ease) infinite; transform-origin: top; }
     @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
@@ -170,7 +170,7 @@
     .browser .chrome { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: light-dark(#EEF2EF, #1B3536); border-bottom: 1px solid var(--rule); direction: ltr; }
     .browser .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #D9DED9; }
     .browser .chrome i:nth-child(1) { background: #F28B82; } .browser .chrome i:nth-child(2) { background: #F6C76B; } .browser .chrome i:nth-child(3) { background: #8DD49A; }
-    .browser .chrome span { flex: 1; min-width: 0; margin-inline-start: 10px; font-family: var(--mono); font-size: .72rem; color: var(--mute); background: var(--sheet); border-radius: 6px; padding: 2px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browser .chrome span { flex: 1; min-width: 0; margin-inline-start: 10px; font-family: var(--mono); font-size: .78rem; color: var(--mute); background: var(--sheet); border-radius: 6px; padding: 2px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .browser img { width: 100%; height: auto; }
     .phone { margin: 0 auto; width: min(260px, 100%); border-radius: 30px; padding: 10px; background: #0B2E30; box-shadow: 0 24px 50px -24px rgba(0,0,0,.6); }
     .phone img { width: 100%; height: auto; border-radius: 22px; }
@@ -275,13 +275,15 @@
     .go .arr { font-size: 1.4rem; color: var(--glow); transition: transform .3s var(--ease); }
     .go:hover .arr { transform: translate(-6px, -6px) rotate(-45deg); }
     .go b { font-size: 1.15rem; display: block; }
-    .go small { font-family: var(--mono); font-size: .72rem; color: rgba(238,245,239,.62); direction: ltr; display: block; text-align: right; }
+    .go small { font-family: var(--mono); font-size: .78rem; color: rgba(238,245,239,.62); direction: ltr; display: block; text-align: right; }
     .go.main { background: var(--glow); color: var(--night); border-color: var(--glow); }
     .go.main small { color: rgba(6,38,40,.7); }
     .go.main .arr { color: var(--night); }
     .reflect { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; border-top: 1px solid rgba(238,245,239,.16); padding-top: 40px; }
     .reflect h3 { color: var(--glow); font-family: var(--display); font-size: 2.4rem; line-height: 1; max-width: 8ch; }
     .reflect p { margin: 0; font-size: 1.15rem; color: rgba(238,245,239,.88); max-width: 68ch; }
+    .logo { min-height: 44px; }
+    .tile h3 a { display: inline-block; padding-block: 8px; }
     footer { padding: 28px 0 90px; font-size: .9rem; color: rgba(238,245,239,.62); background: var(--night); border-top: 1px solid rgba(238,245,239,.1); }
 
     @media (max-width: 1000px) {
