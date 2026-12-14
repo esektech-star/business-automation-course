@@ -426,7 +426,6 @@ section { padding-block: 96px; scroll-margin-top: 72px; }
   color: var(--primary);
   margin-bottom: 14px;
 }
-.eyebrow::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--amber); }
 .section-head { max-width: 720px; margin-bottom: 52px; }
 .section-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 14px; }
 .section-head p { color: var(--muted); margin: 0; font-size: 1.15rem; }
