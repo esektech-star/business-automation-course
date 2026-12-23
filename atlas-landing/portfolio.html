@@ -351,9 +351,34 @@
     .ty.ok .ty-order .stamp { color: #22704A; border-color: #22704A; font-size: 1.7rem; bottom: -36px; transform: rotate(-10deg); }
     .ty-bits { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
     .ty-bits i { position: absolute; font: 800 15px/1 Heebo, sans-serif; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+    /* הטוויסט: תקלה 03 והקופון */
+    .ty .inc { display: inline-block; color: #F2B35B; border: 1px solid rgba(242,179,91,.5); border-radius: 99px; padding: 2px 14px; margin: 0 0 12px; font-size: .8rem; }
+    .ty.twist { border-color: rgba(242,179,91,.55); }
+    .coupon { position: relative; background: #FFFDF8; color: #0B3A3D; border-radius: 20px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
+    .coupon::before, .coupon::after { content: ""; position: absolute; top: 118px; width: 22px; height: 22px; border-radius: 50%; background: var(--night); }
+    .coupon::before { right: -11px; } .coupon::after { left: -11px; }
+    .coupon .pct { font-family: var(--display); font-weight: 700; font-size: 5.6rem; line-height: .8; color: #0F5A5E; direction: ltr; }
+    .coupon .who { font-weight: 700; margin: 8px 0 16px; padding-bottom: 14px; border-bottom: 2px dashed #DCD6C8; }
+    .coupon .qr { width: 148px; height: 148px; margin: 0 auto; }
+    .coupon .how { font-size: .92rem; margin: 6px 0 12px; line-height: 1.5; }
+    .coupon .code { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 50px; padding: 0 16px; border: 2px dashed #0F5A5E; border-radius: 12px; background: #EEF7EA; color: #0B3A3D; font: inherit; cursor: pointer; }
+    .coupon .code:hover { background: #DCF5D4; }
+    .coupon .code b { font-family: var(--mono); font-size: 1.2rem; letter-spacing: .06em; direction: ltr; }
+    .coupon .code span { font-weight: 700; font-size: .92rem; color: #22704A; }
+    .ty-pill { position: fixed; right: 16px; bottom: 16px; z-index: 190; min-height: 48px; padding: 0 20px; border: 2px solid var(--night); border-radius: 99px; background: var(--glow); color: var(--night); font: 800 1rem Heebo, sans-serif; cursor: pointer; box-shadow: 0 10px 28px -8px rgba(0,0,0,.5); }
+    .ty-pill[hidden] { display: none; }
+    html.a11y-contrast .coupon .qr { filter: none; }
+    @media (max-width: 720px) {
+      .coupon { padding: 14px 16px; }
+      .coupon::before, .coupon::after { top: 82px; }
+      .coupon .pct { font-size: 4rem; }
+      .coupon .who { margin: 4px 0 10px; padding-bottom: 10px; }
+      .coupon .qr { width: 112px; height: 112px; }
+    }
     @media (max-width: 720px) {
       .ty-in { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 20px 0; }
       .ty-order { order: -1; }
+      .ty.twist .ty-in { padding-top: 64px; }
       .ty-order .beam { display: none; }
       .ty-order .bubble { max-width: calc(100% - 56px); margin: 0 0 12px; padding: 10px 14px 6px; font-size: 1rem; line-height: 1.45; }
       .ty-order .ticket { padding: 6px 16px 18px; }
@@ -782,7 +807,8 @@
   <div class="wrap">Nexo, פרויקט הגמר שלי בקורס אוטומציה עסקית ו-AI. נבנתה עבור א.א.מ אטלאס תעשייה ומסחר, יצרנית קואלה מכרמיאל.</div>
 </footer>
 
-<dialog class="ty" id="ty" aria-labelledby="ty-h">
+<!-- קוד הקופון של חנות KOALA. כל עוד data-coupon ריק, הטוויסט והקופון לא מוצגים -->
+<dialog class="ty" id="ty" data-coupon="" aria-labelledby="ty-h">
   <div class="ty-in">
     <button type="button" class="ty-x" data-ty-close><span aria-hidden="true">×</span><span class="visually-hidden">סגירה</span></button>
     <div class="ty-text">
@@ -804,8 +830,27 @@
           <button type="button" class="btn ghost" data-ty-close>בחזרה לפרויקט</button>
         </div>
       </div>
+      <div data-ty-step="twist" hidden>
+        <p class="inc mono">INCIDENT 03 · PRICE</p>
+        <h2 id="ty-h3" tabindex="-1">רגע. <em>הכל השתבש.</em></h2>
+        <p>הזמנה נכנסה, אישרתם אותה, ואף אחד לא קבע מחיר. המערכת נלחצה וזרקה 25% הנחה. המנהל הסתכל, חייך, ואמר: שיישאר.</p>
+        <p><b>אז זה שלכם.</b> לסטודנטים של הקורס ולמרצה, תודה שהלכתם איתי את כל הדרך. <span class="sign">מחמוד היבי</span></p>
+        <div class="actions">
+          <a class="btn primary" href="https://attlas.co.il/our-products/" target="_blank" rel="noopener">לחנות של KOALA <span class="arr" aria-hidden="true">←</span></a>
+          <button type="button" class="btn ghost" data-ty-close>בחזרה לפרויקט</button>
+        </div>
+      </div>
     </div>
-    <div class="ty-order">
+    <div class="ty-order" id="ty-coupon" hidden>
+      <div class="coupon">
+        <div class="pct">25%</div>
+        <p class="who">הנחה על מוצרי KOALA</p>
+        <img class="qr" src="img/qr-koala.svg" alt="ברקוד לחנות של KOALA, attlas.co.il" width="148" height="148">
+        <p class="how">סורקים, בוחרים מוצרים,<br>ומקלידים את הקוד בעגלה</p>
+        <button type="button" class="code" id="ty-code"><b></b><span aria-live="polite">העתקה</span></button>
+      </div>
+    </div>
+    <div class="ty-order" id="ty-ticket">
       <div class="bubble">אחי, יש פה מישהו שקורא כבר 3 דקות 👀<small>עכשיו ✓✓</small></div>
       <div class="beam"><span>Nexo · AI extraction</span></div>
       <div class="ticket">
@@ -819,6 +864,7 @@
   </div>
   <div class="ty-bits" aria-hidden="true"></div>
 </dialog>
+<button type="button" class="ty-pill" id="ty-pill" hidden>הקופון שלכם · 25%</button>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
@@ -903,6 +949,8 @@
   const G = window.gsap;
   const calm = () => !G || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-noanim');
   const $ = q => dlg.querySelector(q);
+  const COUPON = dlg.dataset.coupon.trim();
+  let later;
 
   const open = () => {
     dlg.showModal();
@@ -953,14 +1001,56 @@
     dlg.setAttribute('aria-labelledby', 'ty-h2');
     $('#ty-h2').focus({ preventScroll: true });
     dlg.scrollTop = 0;
+    if (COUPON) {
+      $('[data-ty-step="done"] .actions').hidden = true;
+      later = setTimeout(crash, calm() ? 6000 : 4500);
+    }
     if (calm()) return;
     G.set('#ty-stamp', { clearProps: 'all' });
     G.from('#ty-stamp', { scale: 2.4, opacity: 0, duration: .35, ease: 'power4.in', onComplete: () => { burst(); G.fromTo('#ty .ticket', { y: 6 }, { y: 0, duration: .3 }); } });
     G.from('#ty [data-ty-step="done"] > *', { y: 20, opacity: 0, duration: .5, stagger: .1, delay: .35, ease: 'power3.out' });
   });
 
+  // הכל משתבש: ההזמנה רועדת, החותמת נופלת, ובמקומה יוצא קופון
+  const twist = () => {
+    dlg.classList.add('twist');
+    $('[data-ty-step="done"]').hidden = true;
+    $('#ty-ticket').hidden = true;
+    $('[data-ty-step="twist"]').hidden = false;
+    $('#ty-coupon').hidden = false;
+    dlg.setAttribute('aria-labelledby', 'ty-h3');
+    dlg.scrollTop = 0;
+    $('#ty-h3').focus({ preventScroll: true });
+    document.getElementById('ty-pill').hidden = false;
+    if (calm()) return;
+    G.from('#ty [data-ty-step="twist"] > *', { y: 20, opacity: 0, duration: .5, stagger: .12, ease: 'power3.out' });
+    G.from('#ty .coupon', { y: -60, rotation: 7, opacity: 0, duration: .8, delay: .3, ease: 'power4.out' });
+  };
+  const crash = () => {
+    if (!dlg.open) return;
+    if (calm()) return twist();
+    $('#ty-state').textContent = 'ERROR';
+    G.timeline({ onComplete: twist })
+      .to('#ty .ty-in', { x: 7, duration: .05, repeat: 9, yoyo: true, ease: 'none' })
+      .to('#ty-stamp', { y: 260, rotation: 50, opacity: 0, duration: .7, ease: 'power2.in' }, 0)
+      .to('#ty .ticket .row', { x: i => i % 2 ? 26 : -26, rotation: i => i % 2 ? 3 : -3, duration: .4, stagger: .06, ease: 'power3.out' }, .1)
+      .to('#ty-ticket', { opacity: 0, y: 40, duration: .4, ease: 'power2.in' }, .9)
+      .set('#ty .ty-in', { clearProps: 'transform' });
+  };
+  if (COUPON) {
+    const code = $('#ty-code'), note = code.querySelector('span');
+    code.querySelector('b').textContent = COUPON;
+    code.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(COUPON); note.textContent = 'הועתק ✓'; }
+      catch { getSelection().selectAllChildren(code.querySelector('b')); note.textContent = 'סומן להעתקה'; }
+      setTimeout(() => note.textContent = 'העתקה', 2500);
+    });
+    // מי שסגר את החלון יכול לחזור לקופון
+    document.getElementById('ty-pill').addEventListener('click', () => { dlg.showModal(); if (window.d3lenis) window.d3lenis.stop(); });
+  }
+
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-ty-close]')) dlg.close(); });
-  dlg.addEventListener('close', () => { if (window.d3lenis) window.d3lenis.start(); });
+  dlg.addEventListener('close', () => { clearTimeout(later); if (window.d3lenis) window.d3lenis.start(); });
 })();
 </script>
 </body>
