@@ -107,6 +107,7 @@
     .ticket .row:last-of-type { border-bottom: 0; }
     .ticket .row b { color: #0B3A3D; direction: ltr; }
     .ticket .mono { color: #55696A; }
+    button.stamp { font-family: inherit; line-height: inherit; cursor: default; }
     .stamp { position: absolute; left: 16px; bottom: -18px; transform: rotate(-8deg); border: 3px solid #22704A; color: #22704A; font-weight: 800; padding: 2px 14px; border-radius: 8px; background: #FFFDF8; font-size: 1.05rem; }
     .demo-note { margin-top: 36px; text-align: center; font-size: .85rem; color: rgba(238,245,239,.62); }
     .scroll-cue { position: absolute; bottom: 24px; inset-inline: 0; margin: auto; width: fit-content; font-family: var(--mono); font-size: .78rem; color: rgba(238,245,239,.55); display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -328,7 +329,7 @@
     /* טקסט לקוראי מסך בלבד (a11y.js משתמש בזה) */
     .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-    /* פופ-אפ תודה: אחרי 3 דקות המבקר עצמו הופך להזמנה */
+    /* פופ-אפ תודה: נפתח בלחיצה על החותמת "ממתין למנהל" בפתיחה, והמבקר עצמו הופך להזמנה */
     .ty { width: min(880px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid rgba(159,220,140,.35); border-radius: 28px; background: var(--night); color: var(--cream); overflow: hidden auto; overscroll-behavior: contain; box-shadow: 0 40px 120px -20px rgba(0,0,0,.8); }
     .ty::backdrop { background: rgba(3,18,19,.78); backdrop-filter: blur(6px); }
     .ty-in { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; padding: 56px 48px 52px; background: radial-gradient(circle at 12% 20%, rgba(159,220,140,.2), transparent 55%); }
@@ -466,7 +467,7 @@
         <div class="row"><span>KOALA FRESH נוזל כביסה</span><b>× 40</b></div>
         <div class="row"><span>מבשם רצפות SPA</span><b>× 24</b></div>
         <div class="row"><span>מחיר · מלאי · אשראי</span><b>✓</b></div>
-        <span class="stamp">ממתין למנהל</span>
+        <button type="button" class="stamp" id="ty-secret" aria-label="ממתין למנהל">ממתין למנהל</button>
       </div>
       <p class="demo-note">המחשה. החנות וההודעה לדוגמה.</p>
     </div>
@@ -815,7 +816,7 @@
       <div data-ty-step="ask">
         <p class="kicker">הזמנה חדשה נכנסה</p>
         <h2 id="ty-h" tabindex="-1">רגע, <em>ההזמנה הזאת</em> היא אתם.</h2>
-        <p>שלוש דקות של תשומת לב הן הזמנה לכל דבר. Nexo כבר קראה, בדקה והכינה טיוטה. ההחלטה, כמו תמיד, נשארת אצל אדם. הפעם המנהלים הם אתם.</p>
+        <p>תשומת הלב שלכם היא הזמנה לכל דבר. Nexo כבר קראה, בדקה והכינה טיוטה. ההחלטה, כמו תמיד, נשארת אצל אדם. הפעם המנהלים הם אתם.</p>
         <div class="actions">
           <button type="button" class="btn primary" id="ty-ok">לאשר את ההזמנה <span aria-hidden="true">✓</span></button>
           <button type="button" class="btn ghost" data-ty-close>להמשיך לקרוא</button>
@@ -851,11 +852,11 @@
       </div>
     </div>
     <div class="ty-order" id="ty-ticket">
-      <div class="bubble">אחי, יש פה מישהו שקורא כבר 3 דקות 👀<small>עכשיו ✓✓</small></div>
+      <div class="bubble">אחי, יש פה כיתה שלמה שמסתכלת 👀<small>עכשיו ✓✓</small></div>
       <div class="beam"><span>Nexo · AI extraction</span></div>
       <div class="ticket">
         <div class="row"><span class="mono">ORDER #10483</span><span class="mono" id="ty-state">DRAFT</span></div>
-        <div class="row"><span>תשומת לב, בדקות</span><b>× 3</b></div>
+        <div class="row"><span>תשומת לב</span><b>100%</b></div>
         <div class="row"><span>סקרנות</span><b>במלאי ✓</b></div>
         <div class="row"><span>אשראי אצלי</span><b>ללא הגבלה ✓</b></div>
         <span class="stamp" id="ty-stamp">ממתין לכם</span>
@@ -940,10 +941,9 @@
 })();
 </script>
 <script>
-// פופ-אפ התודה: פעם אחת בכל פתיחה של הדף, 3 דקות אחרי הכניסה.
-// לתצוגה מיידית (למשל בהצגה בכיתה): portfolio.html?thanks
+// פופ-אפ התודה: נפתח רק במתג הסודי, החותמת "ממתין למנהל" בפתיחה,
+// או מיד עם portfolio.html?thanks
 (() => {
-  const DELAY = 3 * 60 * 1000;
   const dlg = document.getElementById('ty');
   if (!dlg || !dlg.showModal) return;
   const G = window.gsap;
@@ -967,17 +967,13 @@
       .from('#ty-stamp', { scale: 1.6, opacity: 0, duration: .4, ease: 'power4.out' });
   };
 
-  // לא קוטעים סרטון שמתנגן, תפריט נגישות פתוח או לשונית שלא רואים
-  const busy = () => document.hidden
-    || [...document.querySelectorAll('video')].some(v => !v.paused && !v.ended)
-    || !!document.querySelector('.a11y-panel:not([hidden])');
-  const tryOpen = () => busy() ? setTimeout(tryOpen, 1500) : open();
-  setTimeout(tryOpen, new URLSearchParams(location.search).has('thanks') ? 600 : DELAY);
+  document.getElementById('ty-secret').addEventListener('click', () => { if (!dlg.open) open(); });
+  if (new URLSearchParams(location.search).has('thanks')) setTimeout(open, 600);
 
   // פתקי הזמנה שעפים מהחותמת
   const burst = () => {
     const box = $('.ty-bits'), r = $('#ty-stamp').getBoundingClientRect(), d = dlg.getBoundingClientRect();
-    const words = ['✓', 'תודה', '✓✓', 'אושר', '× 3', 'Nexo'];
+    const words = ['✓', 'תודה', '✓✓', 'אושר', '25%', 'Nexo'];
     const looks = [['#9FDC8C', '#062628'], ['#FFFDF8', '#0B3A3D'], ['#DCF5D4', '#0B3A3D'], ['#0F5A5E', '#FFFFFF']];
     for (let i = 0; i < 34; i++) {
       const b = document.createElement('i'), [bg, fg] = looks[i % looks.length];
