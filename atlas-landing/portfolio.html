@@ -952,8 +952,33 @@
   const COUPON = dlg.dataset.coupon.trim();
   let later;
 
+  // צלצול טלפון: שני צלצולים של טריל קלאסי, נבנים בדפדפן בלי קובץ שמע
+  let ac;
+  const ring = () => {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t0 = ac.currentTime + .05, out = ac.createGain();
+      out.gain.value = .18; out.connect(ac.destination);
+      [0, .75].forEach(start => {
+        const g = ac.createGain(), a = ac.createOscillator(), b = ac.createOscillator(), lfo = ac.createOscillator(), depth = ac.createGain();
+        a.frequency.value = 1100; b.frequency.value = 1340;
+        lfo.type = 'square'; lfo.frequency.value = 22; depth.gain.value = .5;
+        g.gain.setValueAtTime(0, t0 + start);
+        g.gain.linearRampToValueAtTime(.5, t0 + start + .02);
+        g.gain.setValueAtTime(.5, t0 + start + .45);
+        g.gain.linearRampToValueAtTime(0, t0 + start + .5);
+        lfo.connect(depth); depth.connect(g.gain);
+        a.connect(g); b.connect(g); g.connect(out);
+        [a, b, lfo].forEach(o => { o.start(t0 + start); o.stop(t0 + start + .52); });
+      });
+    } catch (e) { /* בלי שמע, הפופ-אפ עדיין נפתח */ }
+    if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+  };
+
   const open = () => {
     dlg.showModal();
+    ring();
     if (window.d3lenis) window.d3lenis.stop();
     $('#ty-h').focus({ preventScroll: true });
     dlg.scrollTop = 0;
@@ -965,6 +990,12 @@
       .from('#ty .ticket', { y: 28, opacity: 0, duration: .6 }, '-=.1')
       .from('#ty .ticket .row', { x: 20, opacity: 0, duration: .4, stagger: .1 }, '-=.35')
       .from('#ty-stamp', { scale: 1.6, opacity: 0, duration: .4, ease: 'power4.out' });
+    // רעידה של טלפון מצלצל, בקצב של שני הצלצולים
+    G.timeline({ delay: .05 })
+      .to(dlg, { x: 9, rotation: .8, duration: .045, repeat: 9, yoyo: true, ease: 'none' })
+      .to(dlg, { x: 0, rotation: 0, duration: .05 })
+      .to(dlg, { x: -9, rotation: -.8, duration: .045, repeat: 9, yoyo: true, ease: 'none' }, .75)
+      .to(dlg, { x: 0, rotation: 0, duration: .05 });
   };
 
   document.getElementById('ty-secret').addEventListener('click', () => { if (!dlg.open) open(); });
