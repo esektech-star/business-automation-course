@@ -976,9 +976,20 @@
     if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
   };
 
+  // קריינות בעברית (ElevenLabs). קובץ שחסר פשוט לא מתנגן
+  const voice = {};
+  ['open', 'thanks', 'twist'].forEach(k => { const a = new Audio('media/ty-' + k + '.mp3'); a.preload = 'auto'; voice[k] = a; });
+  let voiceT;
+  const say = (k, wait = 0) => {
+    clearTimeout(voiceT);
+    Object.values(voice).forEach(a => { a.pause(); a.currentTime = 0; });
+    voiceT = setTimeout(() => { if (dlg.open) voice[k].play().catch(() => {}); }, wait);
+  };
+
   const open = () => {
     dlg.showModal();
     ring();
+    say('open', 1400);
     if (window.d3lenis) window.d3lenis.stop();
     $('#ty-h').focus({ preventScroll: true });
     dlg.scrollTop = 0;
@@ -1021,6 +1032,7 @@
   $('#ty-ok').addEventListener('click', () => {
     if (G) G.killTweensOf('#ty-stamp');
     dlg.classList.add('ok');
+    say('thanks', 300);
     $('#ty-stamp').textContent = 'אושר';
     $('#ty-state').textContent = 'APPROVED';
     $('[data-ty-step="ask"]').hidden = true;
@@ -1041,6 +1053,7 @@
   // הכל משתבש: ההזמנה רועדת, החותמת נופלת, ובמקומה יוצא קופון
   const twist = () => {
     dlg.classList.add('twist');
+    say('twist');
     $('[data-ty-step="done"]').hidden = true;
     $('#ty-ticket').hidden = true;
     $('[data-ty-step="twist"]').hidden = false;
@@ -1077,7 +1090,7 @@
   }
 
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-ty-close]')) dlg.close(); });
-  dlg.addEventListener('close', () => { clearTimeout(later); if (window.d3lenis) window.d3lenis.start(); });
+  dlg.addEventListener('close', () => { clearTimeout(later); say('open', 1e9); if (window.d3lenis) window.d3lenis.start(); });
 })();
 </script>
 </body>
