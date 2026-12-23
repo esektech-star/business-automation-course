@@ -809,40 +809,18 @@
 </footer>
 
 <!-- קוד הקופון של חנות KOALA (נפתח ב-WooCommerce). אם מרוקנים את data-coupon, הטוויסט והקופון לא מוצגים -->
-<dialog class="ty" id="ty" data-coupon="KOALA25" aria-labelledby="ty-h">
+<dialog class="ty twist" id="ty" data-coupon="KOALA25" aria-labelledby="ty-h3">
   <div class="ty-in">
     <button type="button" class="ty-x" data-ty-close><span aria-hidden="true">×</span><span class="visually-hidden">סגירה</span></button>
     <div class="ty-text">
-      <div data-ty-step="ask">
-        <p class="kicker">הזמנה חדשה נכנסה</p>
-        <h2 id="ty-h" tabindex="-1">רגע, <em>ההזמנה הזאת</em> היא אתם.</h2>
-        <p>תשומת הלב שלכם היא הזמנה לכל דבר. Nexo כבר קראה, בדקה והכינה טיוטה. ההחלטה, כמו תמיד, נשארת אצל אדם. הפעם המנהלים הם אתם.</p>
-        <div class="actions">
-          <button type="button" class="btn primary" id="ty-ok">לאשר את ההזמנה <span aria-hidden="true">✓</span></button>
-          <button type="button" class="btn ghost" data-ty-close>להמשיך לקרוא</button>
-        </div>
-      </div>
-      <div data-ty-step="done" hidden>
-        <p class="kicker">ההזמנה אושרה</p>
-        <h2 id="ty-h2" tabindex="-1">תודה <em>שהתעניינתם.</em></h2>
-        <p>עכשיו עברתם בעצמכם את כל הרעיון של הפרויקט: הודעה נכנסת, המערכת בודקת, ואדם מחליט. שמח שהייתם חלק מזה. <span class="sign">מחמוד היבי</span></p>
-        <div class="actions">
-          <a class="btn primary" href="https://atlas-erp.lovable.app">למערכת באוויר <span class="arr" aria-hidden="true">←</span></a>
-          <button type="button" class="btn ghost" data-ty-close>בחזרה לפרויקט</button>
-        </div>
-      </div>
-      <div data-ty-step="twist" hidden>
+      <div data-ty-step="twist">
         <p class="inc mono">INCIDENT 03 · PRICE</p>
         <h2 id="ty-h3" tabindex="-1">רגע. <em>הכל השתבש.</em></h2>
         <p>הזמנה נכנסה, אישרתם אותה, ואף אחד לא קבע מחיר. המערכת נלחצה וזרקה 25% הנחה. המנהל הסתכל, חייך, ואמר: שיישאר.</p>
-        <p><b>אז זה שלכם.</b> לסטודנטים של הקורס ולמרצה, תודה שהלכתם איתי את כל הדרך. <span class="sign">מחמוד היבי</span></p>
-        <div class="actions">
-          <a class="btn primary" href="https://attlas.co.il/our-products/" target="_blank" rel="noopener">לחנות של KOALA <span class="arr" aria-hidden="true">←</span></a>
-          <button type="button" class="btn ghost" data-ty-close>בחזרה לפרויקט</button>
-        </div>
+        <p><b>אז זה שלכם.</b> לסטודנטים של הקורס ולמרצה, תודה. <span class="sign">מחמוד היבי</span></p>
       </div>
     </div>
-    <div class="ty-order" id="ty-coupon" hidden>
+    <div class="ty-order" id="ty-coupon">
       <div class="coupon">
         <div class="pct">25%</div>
         <p class="who">הנחה על מוצרי KOALA</p>
@@ -851,19 +829,7 @@
         <button type="button" class="code" id="ty-code"><b></b><span aria-live="polite">העתקה</span></button>
       </div>
     </div>
-    <div class="ty-order" id="ty-ticket">
-      <div class="bubble">אחי, יש פה כיתה שלמה שמסתכלת 👀<small>עכשיו ✓✓</small></div>
-      <div class="beam"><span>Nexo · AI extraction</span></div>
-      <div class="ticket">
-        <div class="row"><span class="mono">ORDER #10483</span><span class="mono" id="ty-state">DRAFT</span></div>
-        <div class="row"><span>תשומת לב</span><b>100%</b></div>
-        <div class="row"><span>סקרנות</span><b>במלאי ✓</b></div>
-        <div class="row"><span>אשראי אצלי</span><b>ללא הגבלה ✓</b></div>
-        <span class="stamp" id="ty-stamp">ממתין לכם</span>
-      </div>
-    </div>
   </div>
-  <div class="ty-bits" aria-hidden="true"></div>
 </dialog>
 <button type="button" class="ty-pill" id="ty-pill" hidden>הקופון שלכם · 25%</button>
 
@@ -950,7 +916,6 @@
   const calm = () => !G || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-noanim');
   const $ = q => dlg.querySelector(q);
   const COUPON = dlg.dataset.coupon.trim();
-  let later;
 
   // צלצול טלפון: שני צלצולים של טריל קלאסי, נבנים בדפדפן בלי קובץ שמע
   let ac;
@@ -978,7 +943,7 @@
 
   // קריינות בעברית (ElevenLabs). קובץ שחסר פשוט לא מתנגן
   const voice = {};
-  ['open', 'thanks', 'twist'].forEach(k => { const a = new Audio('media/ty-' + k + '.mp3'); a.preload = 'auto'; voice[k] = a; });
+  ['twist'].forEach(k => { const a = new Audio('media/ty-' + k + '.mp3'); a.preload = 'auto'; voice[k] = a; });
   let voiceT;
   const say = (k, wait = 0) => {
     clearTimeout(voiceT);
@@ -986,21 +951,19 @@
     voiceT = setTimeout(() => { if (dlg.open) voice[k].play().catch(() => {}); }, wait);
   };
 
+  // צלצול ורעידה, ומיד "רגע. הכל השתבש" עם הקופון
   const open = () => {
     dlg.showModal();
     ring();
-    say('open', 1400);
+    say('twist', 1500);
+    document.getElementById('ty-pill').hidden = false;
     if (window.d3lenis) window.d3lenis.stop();
-    $('#ty-h').focus({ preventScroll: true });
+    $('#ty-h3').focus({ preventScroll: true });
     dlg.scrollTop = 0;
     if (calm()) return;
-    G.timeline({ defaults: { ease: 'power3.out' } })
-      .from(dlg, { y: 40, opacity: 0, duration: .5 })
-      .from('#ty .bubble', { y: 20, opacity: 0, duration: .5 }, '-=.1')
-      .from('#ty .beam', { opacity: 0, duration: .3 })
-      .from('#ty .ticket', { y: 28, opacity: 0, duration: .6 }, '-=.1')
-      .from('#ty .ticket .row', { x: 20, opacity: 0, duration: .4, stagger: .1 }, '-=.35')
-      .from('#ty-stamp', { scale: 1.6, opacity: 0, duration: .4, ease: 'power4.out' });
+    G.from(dlg, { y: 40, opacity: 0, duration: .5, ease: 'power3.out' });
+    G.from('#ty [data-ty-step="twist"] > *', { y: 20, opacity: 0, duration: .5, stagger: .12, delay: .3, ease: 'power3.out' });
+    G.from('#ty .coupon', { y: -60, rotation: 7, opacity: 0, duration: .8, delay: .5, ease: 'power4.out' });
     // רעידה של טלפון מצלצל, בקצב של שני הצלצולים
     G.timeline({ delay: .05 })
       .to(dlg, { x: 9, rotation: .8, duration: .045, repeat: 9, yoyo: true, ease: 'none' })
@@ -1012,71 +975,6 @@
   document.getElementById('ty-secret').addEventListener('click', () => { if (!dlg.open) open(); });
   if (new URLSearchParams(location.search).has('thanks')) setTimeout(open, 600);
 
-  // פתקי הזמנה שעפים מהחותמת
-  const burst = () => {
-    const box = $('.ty-bits'), r = $('#ty-stamp').getBoundingClientRect(), d = dlg.getBoundingClientRect();
-    const words = ['✓', 'תודה', '✓✓', 'אושר', '25%', 'Nexo'];
-    const looks = [['#9FDC8C', '#062628'], ['#FFFDF8', '#0B3A3D'], ['#DCF5D4', '#0B3A3D'], ['#0F5A5E', '#FFFFFF']];
-    for (let i = 0; i < 34; i++) {
-      const b = document.createElement('i'), [bg, fg] = looks[i % looks.length];
-      b.textContent = words[i % words.length];
-      b.style.cssText = `background:${bg};color:${fg};left:${r.left + r.width / 2}px;top:${r.top}px`;
-      box.append(b);
-      const a = Math.PI * 2 * i / 34, far = 160 + Math.random() * 300;
-      G.timeline({ onComplete: () => b.remove() })
-        .fromTo(b, { x: 0, y: 0, scale: .4, rotation: 0 }, { x: Math.cos(a) * far, y: Math.sin(a) * far * .7 - 90, scale: 1, rotation: Math.random() * 120 - 60, duration: .9, ease: 'power3.out' })
-        .to(b, { y: '+=' + (d.height * .7), opacity: 0, duration: 1.3, ease: 'power1.in' });
-    }
-  };
-
-  $('#ty-ok').addEventListener('click', () => {
-    if (G) G.killTweensOf('#ty-stamp');
-    dlg.classList.add('ok');
-    say('thanks', 300);
-    $('#ty-stamp').textContent = 'אושר';
-    $('#ty-state').textContent = 'APPROVED';
-    $('[data-ty-step="ask"]').hidden = true;
-    $('[data-ty-step="done"]').hidden = false;
-    dlg.setAttribute('aria-labelledby', 'ty-h2');
-    $('#ty-h2').focus({ preventScroll: true });
-    dlg.scrollTop = 0;
-    if (COUPON) {
-      $('[data-ty-step="done"] .actions').hidden = true;
-      later = setTimeout(crash, calm() ? 6000 : 4500);
-    }
-    if (calm()) return;
-    G.set('#ty-stamp', { clearProps: 'all' });
-    G.from('#ty-stamp', { scale: 2.4, opacity: 0, duration: .35, ease: 'power4.in', onComplete: () => { burst(); G.fromTo('#ty .ticket', { y: 6 }, { y: 0, duration: .3 }); } });
-    G.from('#ty [data-ty-step="done"] > *', { y: 20, opacity: 0, duration: .5, stagger: .1, delay: .35, ease: 'power3.out' });
-  });
-
-  // הכל משתבש: ההזמנה רועדת, החותמת נופלת, ובמקומה יוצא קופון
-  const twist = () => {
-    dlg.classList.add('twist');
-    say('twist');
-    $('[data-ty-step="done"]').hidden = true;
-    $('#ty-ticket').hidden = true;
-    $('[data-ty-step="twist"]').hidden = false;
-    $('#ty-coupon').hidden = false;
-    dlg.setAttribute('aria-labelledby', 'ty-h3');
-    dlg.scrollTop = 0;
-    $('#ty-h3').focus({ preventScroll: true });
-    document.getElementById('ty-pill').hidden = false;
-    if (calm()) return;
-    G.from('#ty [data-ty-step="twist"] > *', { y: 20, opacity: 0, duration: .5, stagger: .12, ease: 'power3.out' });
-    G.from('#ty .coupon', { y: -60, rotation: 7, opacity: 0, duration: .8, delay: .3, ease: 'power4.out' });
-  };
-  const crash = () => {
-    if (!dlg.open) return;
-    if (calm()) return twist();
-    $('#ty-state').textContent = 'ERROR';
-    G.timeline({ onComplete: twist })
-      .to('#ty .ty-in', { x: 7, duration: .05, repeat: 9, yoyo: true, ease: 'none' })
-      .to('#ty-stamp', { y: 260, rotation: 50, opacity: 0, duration: .7, ease: 'power2.in' }, 0)
-      .to('#ty .ticket .row', { x: i => i % 2 ? 26 : -26, rotation: i => i % 2 ? 3 : -3, duration: .4, stagger: .06, ease: 'power3.out' }, .1)
-      .to('#ty-ticket', { opacity: 0, y: 40, duration: .4, ease: 'power2.in' }, .9)
-      .set('#ty .ty-in', { clearProps: 'transform' });
-  };
   if (COUPON) {
     const code = $('#ty-code'), note = code.querySelector('span');
     code.querySelector('b').textContent = COUPON;
@@ -1086,11 +984,11 @@
       setTimeout(() => note.textContent = 'העתקה', 2500);
     });
     // מי שסגר את החלון יכול לחזור לקופון
-    document.getElementById('ty-pill').addEventListener('click', () => { dlg.showModal(); if (window.d3lenis) window.d3lenis.stop(); });
+    document.getElementById('ty-pill').addEventListener('click', () => { if (!dlg.open) open(); });
   }
 
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-ty-close]')) dlg.close(); });
-  dlg.addEventListener('close', () => { clearTimeout(later); say('open', 1e9); if (window.d3lenis) window.d3lenis.start(); });
+  dlg.addEventListener('close', () => { say('twist', 1e9); if (window.d3lenis) window.d3lenis.start(); });
 })();
 </script>
 </body>
