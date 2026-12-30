@@ -22,3 +22,8 @@ desktop.ini
 
 # local session exports (not for the public repo)
 botpress-session/
+
+# internal submission notes (account names) and generated HTML with local paths
+הגשה/00-צ'קליסט.md
+הגשה/הוראות-העלאה.md
+final-project-docs/*.html

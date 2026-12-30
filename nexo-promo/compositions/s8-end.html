@@ -9,12 +9,15 @@
     #s8-sub { position: absolute; left: 0; right: 0; top: 605px; text-align: center; font-size: 34px; font-weight: 500; color: #b9d6d2; }
     #s8-cta { position: absolute; left: 760px; width: 400px; top: 730px; height: 110px; border-radius: 99px; background: #9fdc8c;
       color: #0b2e30; font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    #s8-bot { position: absolute; left: 0; right: 0; top: 885px; text-align: center; font-size: 34px; font-weight: 600; color: #e8f2f0; }
+    #s8-bot b { direction: ltr; unicode-bidi: isolate; color: #9fdc8c; }
   </style>
   <div data-hf-id="hf-rq2o" id="root" data-composition-id="s8" data-width="1920" data-height="1080">
     <div data-hf-id="hf-8y3g" id="s8-lock"><img data-hf-id="hf-ak8t" id="s8-logo" src="assets/nexo-logo.svg" alt="Nexo" /><div data-hf-id="hf-oa9d" id="s8-word">Nexo</div></div>
     <div data-hf-id="hf-jj3v" id="s8-line">מההודעה ועד שהכסף נכנס</div>
     <div data-hf-id="hf-6n1k" id="s8-sub">מכירות · מלאי · אספקה · גבייה, במערכת אחת</div>
     <div data-hf-id="hf-6qkq" id="s8-cta">דברו איתנו</div>
+    <div id="s8-bot">מזמינים בטלגרם: <b>@ESEK_TECH_BOT</b></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -24,6 +27,7 @@
     tl.fromTo("#s8-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1);
     tl.fromTo("#s8-cta", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 2.0);
     tl.to("#s8-cta", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.8);
+    tl.fromTo("#s8-bot", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 1.6);
     window.__timelines["s8"] = tl;
   </script>
 </template>
